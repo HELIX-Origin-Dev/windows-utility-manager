@@ -93,7 +93,7 @@ windows-utility-manager/
 
 ## 6. Phases
 
-### Phase 0 — Scaffold & plan
+### Phase 0 — Plan & Layout
 - [x] Repo layout mirroring CFA Manager/MKLink TUI (src split, tests, docs, workflows, README/LICENSE).
 - [x] This roadmap + README product definition.
 - [x] Reusable two-pane `Theme`/`Controls` modules adapted (generic header/list APIs).

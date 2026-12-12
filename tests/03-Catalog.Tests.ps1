@@ -28,7 +28,7 @@ $badCategory = [pscustomobject]@{
 Assert-Test -Name 'Rejects unknown Category' -Condition (-not (Test-UtilityToolDefinition -Tool $badCategory).Valid)
 
 $catalog = Get-UtilityCatalog -RepoRoot $repoRoot
-Assert-Test -Name 'Scaffold catalog loads with zero errors' -Condition (@($catalog.Errors).Count -eq 0) -Detail ($catalog.Errors -join '; ')
+Assert-Test -Name 'Catalog loads with zero errors' -Condition (@($catalog.Errors).Count -eq 0) -Detail ($catalog.Errors -join '; ')
 Assert-Test -Name 'Catalog exposes 13 categories (12 built-in + custom)' -Condition (@($catalog.Categories).Count -eq 13)
 Assert-Test -Name 'Catalog maps Sysinternals per-tool (>=70 entries)' -Condition (@($catalog.Tools | Where-Object { $_.Category -eq 'sysinternals' }).Count -ge 70)
 Assert-Test -Name 'Catalog maps PowerToys per-module (>=40 entries)' -Condition (@($catalog.Tools | Where-Object { $_.Category -eq 'powertoys' }).Count -ge 40)
