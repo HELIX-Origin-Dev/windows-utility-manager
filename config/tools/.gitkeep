@@ -1,0 +1,9 @@
+# Per-tool INI overrides live here, one file per tool Id (e.g. accesschk.ini):
+#   [tool]
+#   Enabled=true|false
+#   Target=<override target/path>
+#   Arguments=<default arguments passed by the runner>
+#   Risk=Safe|Caution|Destructive
+#   RequiresAdmin=true|false
+#   Notes=<override note shown in detail pane>
+# Missing files simply mean "use catalog defaults".
