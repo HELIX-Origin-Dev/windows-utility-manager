@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-12
+
+### Added
+
+- **Headless list filters:** `-List -Category <id>` and `-List -Search <text>` (JSON and grouped output; unknown categories exit `2` with the valid list), completing the documented headless parity with the TUI.
+- **Install-location persistence:** explicit drive/folder choices in the TUI install prompt are saved per tool to `config/tools/<id>.ini` (`Location=`) via the new `Save-UtilityToolConfig`, and reused on later runs (headless `-InstallDrive`/`-InstallLocation` still take precedence per run).
+- **Modular test suites:** `tests/Run-Tests.ps1` is now a thin runner over per-area `*.Tests.ps1` suites with a shared `_harness.ps1`; run targeted suites with `-Filter` (e.g. `-Filter Config`) or list them with `-ListSuites`.
+- **Catalog authoring guide** (`docs/developer/catalog-authoring.md`) and the `config/` folder now ships in the release zip.
+
+### Fixed
+
+- Documentation alignment audit: README/docs/ROADMAP corrected to match the shipped implementation (213 tools across 12 built-in categories, favorites pinning, argument prompts, dashboard global search, shipped status) — the v0.1.0 docs lagged the code.
+
 ## [0.1.0] - 2026-12-12
 
 ### Added

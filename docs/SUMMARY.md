@@ -11,5 +11,6 @@
 # Developer Guide
 
 - [Architecture & Modules](developer/architecture.md)
+- [Catalog Authoring](developer/catalog-authoring.md)
 - [PowerShell 5.1 & 7+ Standards](developer/powershell-compatibility.md)
 - [Testing & CI](developer/testing-and-ci.md)

@@ -226,6 +226,38 @@ function Get-UtilityToolConfig {
     return @{}
 }
 
+function Save-UtilityToolConfig {
+    <#
+    .SYNOPSIS
+        Merges values into config/tools/<tool-id>.ini ([tool] section),
+        preserving any existing keys. Used to persist the user's
+        install-location choice (Location=) from the TUI prompt.
+    #>
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$ToolId,
+        [Parameter(Mandatory = $true)]
+        [hashtable]$Values,
+        [string]$ConfigRoot = ''
+    )
+
+    $toolsDir = ''
+    if ($ConfigRoot -and (Split-Path -Leaf $ConfigRoot) -eq 'config') {
+        $toolsDir = Join-Path $ConfigRoot 'tools'
+    } else {
+        $toolsDir = Join-Path (Get-UtilityConfigRoot -RepoRoot $ConfigRoot) 'tools'
+    }
+
+    $merged = Get-UtilityToolConfig -ToolId $ToolId -ConfigRoot $ConfigRoot
+    foreach ($key in $Values.Keys) {
+        $merged[$key] = [string]$Values[$key]
+    }
+
+    $path = Join-Path $toolsDir "$ToolId.ini"
+    Write-UtilityIniFile -Path $path -Sections @{ 'tool' = $merged }
+}
+
 Export-ModuleMember -Function @(
     'Get-UtilityConfigRoot',
     'Read-UtilityIniFile',
@@ -235,5 +267,6 @@ Export-ModuleMember -Function @(
     'Get-DefaultUtilitySettings',
     'Get-UtilitySettings',
     'Save-UtilitySettings',
-    'Get-UtilityToolConfig'
+    'Get-UtilityToolConfig',
+    'Save-UtilityToolConfig'
 )

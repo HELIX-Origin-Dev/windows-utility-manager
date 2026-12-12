@@ -8,15 +8,15 @@ Instead of hunting through MMC snap-ins, Settings pages, and `netsh` syntax, ope
 
 | Feature | Description |
 | --- | --- |
-| **Catalog-Driven** | Eleven built-in categories (repair, shell, network, storage, diagnostics, security, admin tools, power, WinGet, optional Sysinternals, optional companion features) plus auto-discovered custom packs in `src/Modules/`. |
+| **Catalog-Driven** | 213 tools across twelve built-in categories (repair, shell, network, storage, diagnostics, security, admin tools, power, WinGet, Sysinternals, PowerToys, Optional Features) plus auto-discovered custom packs in `src/Modules/`. |
 | **Safe by Default** | `Safe`/`Caution`/`Destructive` risk tiers, dry-run previews, confirmation gates, scoped one-key elevation (`E`). |
 | **Two-Pane TUI** | Cyan title bar, action/list panel beside a DETAILS & STATUS panel, segmented hint footer — the shared HELIX console layout (CFA Manager, MKLink TUI). |
-| **Headless CLI** | `-List`, `-Version`, `-Json` today; `-Run <id>` with `-WhatIf` arrives with the Phase 2 runner. |
+| **Headless CLI** | `-List` (with `-Category`/`-Search` filters), `-Version`, `-Run <id>` with `-WhatIf`/`-Force`/`-Json` and install-location choices — same safety gates as the TUI. |
 | **Dual-Shell Native** | Zero-dependency PowerShell modules for Windows PowerShell 5.1 and PowerShell 7+. |
 
 ## Status
 
-Scaffold / Phase 1 in progress — see the repository `ROADMAP.md` for the phased revival plan.
+Shipped — see the repository `CHANGELOG.md` for release history and `ROADMAP.md` for the revival plan and design record.
 
 ## Where to Start
 

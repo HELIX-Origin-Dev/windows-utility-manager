@@ -6,6 +6,8 @@ Every interactive action has a headless equivalent with the same safety gates:
 | --- | --- |
 | `-List` | Print the tool catalog grouped by category, with risk tiers and `[ADMIN]` markers. Exits non-zero if catalog validation errors exist. |
 | `-List -Json` | Emit `{ Version, Tools, Errors }` as JSON for scripting/tooling. |
+| `-List -Category <id>` | Only list tools in a category id (e.g. `repair`), by id as shown in `-List` group headers. Unknown ids exit `2` with the valid list. |
+| `-List -Search <text>` | Only list tools whose id, name, description, or target contains the text (case-insensitive). |
 | `-Version` | Print the app version from the repo-root `VERSION` file (`-Json` for structured output). |
 | `-Run <id>` | Execute one catalog tool by id, with the same risk/admin/detection gates as the TUI. |
 | `-Run <id> -WhatIf` | Dry-run preview only; never executes. |
@@ -20,8 +22,8 @@ Every interactive action has a headless equivalent with the same safety gates:
 
 Settings live in the modular config folder at the project root (the HELIX TUI standard):
 
-- `config/app.ini` — global settings (`ConfirmDestructive`, `DryRunByDefault`, `LogEnabled`, `LogRetentionDays`, `SysinternalsPath`).
+- `config/app.ini` — global settings (`ConfirmDestructive`, `DryRunByDefault`, `LogEnabled`, `LogRetentionDays`, `SysinternalsPath`, `Favorites`).
 - `config/categories/<id>.ini` — per-category `Enabled=true|false`.
-- `config/tools/<tool-id>.ini` — per-tool overrides (`Enabled`, `Target`, `Arguments`, `Risk`, `RequiresAdmin`, `Notes`).
+- `config/tools/<tool-id>.ini` — per-tool overrides (`Enabled`, `Target`, `Arguments`, `Risk`, `RequiresAdmin`, `Notes`, `Location` — the persisted install folder chosen in the TUI; `-InstallLocation`/`-InstallDrive` still take precedence for one-off runs).
 
 Run logs are written to `%LOCALAPPDATA%\HELIX Origin\Windows Utility Manager\Logs` (pruned by `LogRetentionDays`).

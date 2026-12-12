@@ -81,6 +81,11 @@ jobs:
             Copy-Item -LiteralPath $f -Destination (Join-Path $stageDir $f) -Force
           }
 
+          # Ship the modular config folder with the app (HELIX TUI standard).
+          if (Test-Path -LiteralPath (Join-Path $PWD 'config')) {
+            Copy-Item -LiteralPath (Join-Path $PWD 'config') -Destination $stageDir -Recurse -Force
+          }
+
           # Copy only PowerShell script/module files from src/
           $srcRoot = (Resolve-Path -LiteralPath 'src').Path
           $scriptFiles = Get-ChildItem -LiteralPath $srcRoot -Recurse -File | Where-Object {

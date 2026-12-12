@@ -177,6 +177,20 @@ function Show-CategoryToolsView {
                         $summaryLines.Add("$($tool.Name): CANCELLED")
                         continue
                     }
+                    # Persist explicit choices per tool (config/tools/<id>.ini Location=);
+                    # choosing [1] Default leaves any saved location untouched.
+                    try {
+                        if ($toolInstallDrive) {
+                            $chosenPath = (Resolve-UtilityInstallLocation -Tool $tool -InstallDrive $toolInstallDrive).Path
+                            if ($chosenPath) {
+                                Save-UtilityToolConfig -ToolId ([string]$tool.Id) -Values @{ Location = $chosenPath }
+                            }
+                        } elseif ($toolInstallLocation) {
+                            Save-UtilityToolConfig -ToolId ([string]$tool.Id) -Values @{ Location = $toolInstallLocation }
+                        }
+                    } catch {
+                        # Persistence is best-effort; the chosen location still applies to this run.
+                    }
                 }
 
                 # Console tools may take arguments: prompt with catalog/INI defaults.

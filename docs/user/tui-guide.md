@@ -24,7 +24,8 @@ Every list view shares the same compact keyboard layout:
 | `Home` / `End` | Jump to top or bottom |
 | `Space` | Toggle selection on the highlighted row |
 | `A` / `N` | Select all eligible items / Clear selection |
-| `/` | Live substring search filter (press `Enter` to keep, `Esc` to clear) |
+| `/` | Live substring search filter (press `Enter` to keep, `Esc` to clear); on the Dashboard, `/` searches **all** tools across categories |
+| `F` | Toggle favorite pin on the highlighted tool (Favorites appear on the Dashboard) |
 | `Enter` | Execute primary action (with confirmation prompt) |
 | `Esc` / `Q` | Return to Dashboard (or quit from Dashboard) |
 
@@ -32,5 +33,6 @@ Tools that require Administrator show `[!]` and cannot be selected until you ele
 
 ## Dashboard Views
 
-1. **Categories (ACTIONS)** — System Repair, Shell/UI & Audio, Network & NetOps, Storage & Cleanup, System Diagnostics, Security & Defender, Quick Admin Tools, Power & Boot, WinGet Maintenance, and Custom Tools (when custom packs define tools).
-2. **Category tool list** — the two-pane multi-select list described above; the right pane shows the highlighted tool's description, action/target, and risk tier.
+1. **Categories (ACTIONS)** — System Repair, Shell/UI & Audio, Network & NetOps, Storage & Cleanup, System Diagnostics, Security & Defender, Quick Admin Tools, Power & Boot, WinGet Maintenance, Sysinternals (when detected), PowerToys (when detected), Optional Features, Custom Tools (when custom packs define tools), and **Favorites** (when you have pinned tools with `F`).
+2. **Category tool list** — the two-pane multi-select list described above; the right pane shows the highlighted tool's description, action/target, and risk tier. Console tools prompt for arguments (prefilled with catalog/INI defaults); install tools first ask for an install location — default, drive letter only, or full custom folder — and explicit choices are saved per tool to `config/tools/<id>.ini` (`Location=`).
+3. **Settings** — live view of the modular INI settings (including Favorites) that the TUI writes back to `config/app.ini`.

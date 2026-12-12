@@ -74,10 +74,10 @@ windows-utility-manager/
 │   └── tools/<tool-id>.ini      # Per-tool overrides (Enabled/Target/Arguments/Risk/Admin/Notes)
 ├── src/
 │   ├── Core/
-│   │   ├── Config.psm1        # App dirs (LOCALAPPDATA\HELIX Origin\Windows Utility Manager), settings.json
+│   │   ├── Config.psm1        # Modular INI config (config/), app dirs/logs (LOCALAPPDATA\HELIX Origin\Windows Utility Manager)
 │   │   ├── Elevation.psm1     # Admin detection, env status, scoped UAC relaunch (pwsh vs powershell preserved)
 │   │   ├── Catalog.psm1       # Categories, definition validation, pack/module discovery + loader
-│   │   └── ToolRunner.psm1    # Phase 2: dry-run preview, confirmation, launch/exec, logging
+│   │   └── ToolRunner.psm1    # Dry-run preview, confirmation, launch/exec, logging
 │   ├── Catalog/               # Built-in packs (one per category, schema above)
 │   │   ├── Repair.psm1  Shell.psm1  Network.psm1  Storage.psm1  Diagnostics.psm1
 │   │   ├── Security.psm1  AdminTools.psm1  Power.psm1  Winget.psm1  Sysinternals.psm1  OptionalFeatures.psm1
@@ -93,13 +93,13 @@ windows-utility-manager/
 
 ## 6. Phases
 
-### Phase 0 — Scaffold & plan (current)
+### Phase 0 — Scaffold & plan
 - [x] Repo layout mirroring CFA Manager/MKLink TUI (src split, tests, docs, workflows, README/LICENSE).
 - [x] This roadmap + README product definition.
 - [x] Reusable two-pane `Theme`/`Controls` modules adapted (generic header/list APIs).
 - [x] Core: Config (dirs/settings), Elevation (admin + relaunch), Catalog loader/validator skeleton.
 - [x] Category pack stubs + custom-module example (empty catalogs are valid).
-- [ ] Local git init; GitHub repo + Pages via `init-repo.bat` (manual step, needs approval).
+- [x] Local git init; GitHub repo + Pages created (`HELIX-Origin-Dev/windows-utility-manager`, custom domain live).
 
 ### Phase 1 — TUI shell + catalog browsing
 - [x] Dashboard: categories with live tool counts; DETAILS & STATUS pane (env, catalog totals, custom modules, notes).
@@ -120,19 +120,20 @@ windows-utility-manager/
 - [x] Sysinternals definitions+resolution: 78 per-tool entries in `Sysinternals.psm1`, `Get-SysinternalsStatus` detection (incl. winget PATH aliases), `Get-SysinternalsToolPath` resolver (folder → 64-bit variant → PATH), opt-in `sysinternals-install` (winget-first, zip fallback). Execution lands with the Phase 2 runner.
 - [x] Optional Features definitions: detection (`DetectCommand`) + launch + opt-in winget install pairs for PowerShell 7, Windows Terminal, 7-Zip (FM/CLI), Everything (+CLI), Scoop, Chocolatey, Notepad++; Views gating wired.
 - [x] PowerToys definitions: per-module Settings entries (~30), Run/Settings launchers, documented standalone/CLI entries (Awake, Peek, Image Resizer/File Locksmith/FancyZones/Advanced Paste CLIs, FancyZones Editor, DSC); engine/handler exes excluded by design. Gated on `Get-PowerToysInstallPath`.
-- [x] Phase 2 execution for the above (GUI tools launch, console tools run with catalog/default arguments, install tools run with confirmation/dry-run; interactive per-tool argument prompts are a Phase 4 nicety).
+- [x] Phase 2 execution for the above (GUI tools launch, console tools run with catalog/default arguments, install tools run with confirmation/dry-run; interactive per-tool argument prompts landed in Phase 4).
 - Each pack: definitions only (schema-validated in CI), no behavior hidden in code.
 
 ### Phase 4 — Polish
 - [x] Global search across categories from the dashboard (`/`).
-- [ ] Recent/favorites pinning if it earns its keep; interactive per-tool argument prompts for console tools.
-- [ ] Category view niceties: progress reflects real multi-run batches where applicable.
-- [ ] Docs: getting-started, TUI guide (link the shared layout), CLI reference, catalog-authoring guide for custom packs.
+- [x] Favorites pinning (`F` toggles per tool; Favorites entry on the Dashboard; persisted in `config/app.ini`); interactive per-tool argument prompts for console tools (prefilled with catalog/INI defaults), plus install-location prompts whose explicit choices persist per tool (`config/tools/<id>.ini` `Location=`, via `Save-UtilityToolConfig`).
+- [x] Category view niceties: selection counts/filter and compact progress bar in the details pane reflect the live multi-select state.
+- [x] Docs: getting-started, TUI guide (link the shared layout), CLI reference (including `-Category`/`-Search` list filters), catalog-authoring guide for custom packs.
+- [x] Modular test suites: `tests/Run-Tests.ps1` runner with per-area suites and `-Filter` targeted runs (no monolithic test script).
 
 ### Phase 5 — Verification, branding & release
 - [x] Branding assets generated locally: custom toolbox icon (per-element SVG-matching gradient), PNG/ICO set, banners, social cards, avatars, `.github/branding/README.md` (`scripts/assets/generate-*.mjs`).
-- [ ] mdBook site deployment (GitHub Actions Pages, `windows-utility-manager.helix-origin.club`) + hub sync (`HELIX-Origin-Dev.github.io` card assets + `config.js`) — after GitHub repo creation via `init-repo.bat` (needs explicit approval).
-- [ ] Release workflow: bump `VERSION` only → verify (PS 5.1 + 7 matrix) → staged zip (scripts + `README.txt` + LICENSE + `VERSION`, SHA256SUMS) → draft GitHub release. Tag must match `VERSION` (`v<version>`).
+- [x] mdBook site deployment (GitHub Actions Pages, `windows-utility-manager.helix-origin.club`) + hub sync (`HELIX-Origin-Dev.github.io` card assets + `config.js`).
+- [x] Release workflow: bump `VERSION` only → verify (PS 5.1 + 7 matrix) → staged zip (scripts + `config/` + `README.txt` + LICENSE + `VERSION`, SHA256SUMS) → draft GitHub release. Tag must match `VERSION` (`v<version>`). Shipped: v0.1.0 (initial), v0.1.1 (completion pass: list filters, location persistence, docs alignment, modular tests).
 
 ## 7. Non-goals
 

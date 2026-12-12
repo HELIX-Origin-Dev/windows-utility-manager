@@ -10,6 +10,13 @@
 .PARAMETER List
     Print the tool catalog grouped by category and exit.
 
+.PARAMETER Category
+    With -List, only list tools in this category id (see -List output).
+
+.PARAMETER Search
+    With -List, only list tools whose id, name, description, or target
+    contains this text (case-insensitive substring).
+
 .PARAMETER Version
     Print the application version and exit.
 
@@ -51,6 +58,8 @@
 [CmdletBinding()]
 param(
     [switch]$List,
+    [string]$Category = '',
+    [string]$Search = '',
     [switch]$Version,
     [switch]$Json,
     [string]$Run = '',
@@ -105,18 +114,36 @@ if ($Version) {
 
 if ($List) {
     $catalog = Get-UtilityCatalog -RepoRoot $scriptRoot
+    $listTools = @($catalog.Tools)
+    $listErrors = @($catalog.Errors)
+    $filterError = $null
+    if ($Category) {
+        $knownCategories = @($catalog.Categories | ForEach-Object { $_.Id })
+        if ($knownCategories -notcontains $Category) {
+            $filterError = "Unknown category '$Category'. Valid categories: $($knownCategories -join ', ')"
+            $listTools = @()
+        } else {
+            $listTools = @($listTools | Where-Object { $_.Category -eq $Category })
+        }
+    }
+    if ($Search) {
+        $listTools = @($listTools | Where-Object { "$($_.Id) $($_.Name) $($_.Description) $($_.Target)" -like "*$Search*" })
+    }
     if ($Json) {
         [pscustomobject]@{
             Version = $appVersion
-            Tools   = @($catalog.Tools)
-            Errors  = @($catalog.Errors)
+            Tools   = @($listTools)
+            Errors  = @($listErrors + @($filterError | Where-Object { $_ }))
         } | ConvertTo-Json -Depth 5
+    } elseif ($filterError) {
+        Write-Host $filterError -ForegroundColor Red
     } else {
         Write-Host "Windows Utility Manager v$appVersion — Tool Catalog" -ForegroundColor Cyan
-        Write-Host "Tools: $($catalog.Tools.Count) | Custom modules: $(@($catalog.CustomModules).Count)" -ForegroundColor Gray
+        Write-Host "Tools: $($listTools.Count) | Custom modules: $(@($catalog.CustomModules).Count)" -ForegroundColor Gray
         Write-Host ''
         foreach ($category in $catalog.Categories) {
-            $catTools = @($catalog.Tools | Where-Object { $_.Category -eq $category.Id })
+            $catTools = @($listTools | Where-Object { $_.Category -eq $category.Id })
+            if (($Category -or $Search) -and $catTools.Count -eq 0) { continue }
             Write-Host "$($category.Label) ($($catTools.Count))" -ForegroundColor Cyan
             if ($catTools.Count -eq 0) {
                 Write-Host '  (none yet — see ROADMAP.md)' -ForegroundColor DarkGray
@@ -131,6 +158,7 @@ if ($List) {
             Write-Host "Catalog error: $err" -ForegroundColor Red
         }
     }
+    if ($filterError) { exit 2 }
     if ($catalog.Errors.Count -gt 0) { exit 1 }
     exit 0
 }

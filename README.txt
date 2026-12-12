@@ -11,18 +11,23 @@ netsh incantations, or buried Settings pages.
 
 WHAT IT DOES
 ------------
-- One catalog for every native tool: system repair (DISM/SFC), shell/UI/audio,
-  network & NetOps, storage & cleanup, diagnostics, security & Defender,
-  quick admin tools, power & boot, WinGet maintenance, and optional
-  Sysinternals suite tools (only when installed; install is opt-in only).
+- One catalog of 213 tools in 12 built-in categories: system repair
+  (DISM/SFC), shell/UI/audio, network & NetOps, storage & cleanup,
+  diagnostics, security & Defender, quick admin tools, power & boot, WinGet
+  maintenance, Sysinternals (per-tool, when installed), PowerToys
+  (per-module, when installed), and Optional Features companion tools.
+  Custom packs can be dropped into src/Modules automatically.
 - Compact two-pane TUI: cyan title bar, action/list panel beside a
-  DETAILS & STATUS panel, segmented hint footer. Arrow-key lists with live
-  search and a selection progress bar.
+  DETAILS & STATUS panel, segmented hint footer. Live search, favorites
+  pinning (F), per-tool argument prompts, and install-location choices.
 - Safe by default: Safe/Caution/Destructive tiers, dry-run previews,
-  confirmation for destructive tools, scoped one-key elevation.
-- Headless CLI: -List, -Version, -Json today; -Run <id> with the Phase 2
-  runner.
-- Drop-in custom packs: add a .psm1 exporting Get-CustomTools to src/Modules.
+  confirmation for destructive tools, scoped one-key elevation. Optional
+  installs (Sysinternals, PowerToys, PowerShell 7, ...) are explicit
+  opt-in tools only - never automatic.
+- Headless CLI parity: -List (with -Category/-Search filters), -Run <id>
+  with -WhatIf/-Force/-Json and -InstallDrive/-InstallLocation, -Version.
+- Modular configuration in the shipped config/ folder (INI files).
+  Version is read from the VERSION file.
 
 LAUNCH
 ------
@@ -35,10 +40,7 @@ REQUIREMENTS
 Windows 10/11, Windows PowerShell 5.1 (built in) or PowerShell 7+.
 No other dependencies.
 
-STATUS
-------
-Planning / scaffold phase. See ROADMAP.md in the repository for the phased
-revival plan and catalog schema.
+Full documentation: https://windows-utility-manager.helix-origin.club/
 
 HELIX Origin Dev
 ================================================================================

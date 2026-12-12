@@ -1,26 +1,99 @@
+<p align="center">
+  <img src=".github/branding/banners/readme-banner-1280x320.png" alt="Windows Utility Manager Banner" width="100%" />
+</p>
+
 # Windows Utility Manager
 
-**Windows Utility Manager** is a compact, keyboard-driven **PowerShell 5.1 & 7+ TUI and CLI** built by **HELIX Origin** — a single place for managing the built-in native Windows administrative tools and utilities, without memorizing MMC snap-in names, `netsh` incantations, or buried Settings pages.
+<p>
+  <a href="https://github.com/HELIX-Origin-Dev/windows-utility-manager/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/HELIX-Origin-Dev/windows-utility-manager/ci.yml?branch=main&amp;label=CI&amp;style=plastic&amp;labelColor=090b12" alt="CI" height="22" /></a>
+  <a href="https://windows-utility-manager.helix-origin.club/"><img src="https://img.shields.io/github/actions/workflow/status/HELIX-Origin-Dev/windows-utility-manager/pages.yml?branch=main&amp;label=Docs&amp;style=plastic&amp;labelColor=090b12" alt="Docs" height="22" /></a>
+  <a href="https://github.com/HELIX-Origin-Dev/windows-utility-manager/releases"><img src="https://img.shields.io/github/v/release/HELIX-Origin-Dev/windows-utility-manager?display_name=tag&amp;label=Release&amp;style=plastic&amp;labelColor=090b12&amp;color=f43f5e" alt="Release" height="22" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-38bdf8?style=plastic&amp;labelColor=090b12" alt="License: MIT" height="22" /></a>
+</p>
 
-It is the revival of the original Windows Utilities Menu project (whose scaffold was discarded; this is a fresh build on the current HELIX TUI standard proven in Windows CFA Manager and Windows MKLink TUI).
+A compact, keyboard-driven **PowerShell 5.1 & 7+ TUI and CLI** by **HELIX Origin** — a single place for the built-in native Windows administrative tools and utilities, without memorizing MMC snap-in names, `netsh` incantations, or buried Settings pages.
 
-## What it will do
+Open one window: browse **213 catalog tools** by category in a two-pane terminal UI, preview exactly what will run, confirm anything destructive, and go. Every tool is catalog data and every tool also runs headless by id with the same safety gates.
 
-- **One catalog for every native tool** — repair (DISM/SFC), shell & audio, network, storage & cleanup, diagnostics, security & Defender, quick admin tools (Task Manager, Event Viewer, Disk Management…), power & boot, and WinGet maintenance, plus optional Sysinternals suite support for users who have it installed (with an explicit opt-in install tool — never auto-installed) and drop-in custom packs.
-- **Safe by default** — every tool is classified `Safe` / `Caution` / `Destructive`; destructive actions require confirmation, support dry-run preview, and are scoped behind one-key UAC elevation (`E`). Nothing runs silently — optional installs (Sysinternals, PowerShell 7, Windows Terminal, PowerToys, and other companion tools) are explicit opt-in winget tools only, never automatic.
-- **Compact two-pane TUI** — solid rounded panels, arrow-key lists with a full-width cursor band, live `/` search, a DETAILS & STATUS pane, and a segmented hint footer. Identical layout language to CFA Manager/MKLink TUI.
-- **Headless CLI** — every catalog tool is runnable by id from the command line (`-List`, `-Run <id>`, `-WhatIf`, `-Json`) for scripting and automation.
-
-## Design principles
-
-- **Windows-only by design.** Native tools, native shell; no cross-platform abstraction.
-- **Catalog-driven.** Tools are data (id, category, target, risk, admin requirement) loaded from per-category packs in `src/Catalog/`; custom packs dropped into `src/Modules/` are auto-discovered. Core code never hard-codes individual tools.
-- **Safe by default.** Dry-run previews, confirmation gates for destructive tools, scoped elevation, optional daily logging with pruning.
-- **Self-contained.** Zero dependencies beyond Windows PowerShell 5.1 / PowerShell 7+. Single entry point: `Start-WindowsUtilityManager.ps1` (or the double-click `.cmd`).
-
-## Status
-
-**Planning / Phase 0 scaffold.** The revival plan, catalog schema, safety model, and phase sequence are in [ROADMAP.md](ROADMAP.md). The reusable two-pane TUI modules (`src/UI/Theme.psm1`, `src/UI/Controls.psm1`) are in place; the tool catalog and runner land phase by phase.
+- **Documentation:** [windows-utility-manager.helix-origin.club](https://windows-utility-manager.helix-origin.club/)
+- **HELIX Origin Portal:** [www.helix-origin.club](https://www.helix-origin.club/)
 
 ---
-HELIX Origin Dev
+
+## Key Features
+
+- **One catalog for every native tool:** 12 built-in categories (repair, shell, network, storage, diagnostics, security, admin tools, power, WinGet, Sysinternals, PowerToys, Optional Features) plus auto-discovered custom packs — Sysinternals mapped per-tool (78 entries), PowerToys per-module (41), companion tools as detected launch + opt-in install pairs (17).
+- **Safe by default:** `Safe` / `Caution` / `Destructive` risk tiers, dry-run previews, confirmation gates, scoped one-key UAC elevation (`E`). Nothing runs silently — optional installs (Sysinternals, PowerToys, PowerShell 7, and other companions) are explicit opt-in winget tools only, never automatic.
+- **Compact two-pane TUI:** solid rounded panels, full-width cursor band, live `/` search (including global search from the Dashboard), `F` favorites pinning, per-tool argument prompts for console tools, an install-location choice (drive letter or full folder, persisted per tool), and a segmented hint footer — the shared HELIX console layout.
+- **Headless CLI parity:** every tool runs by id (`-Run`, `-WhatIf`, `-Force`, `-Json`); `-List` filters by `-Category` and `-Search` for scripting.
+- **Modular config:** hand-editable INI files at the project root (`config/app.ini`, `config/categories/<id>.ini`, `config/tools/<tool-id>.ini`) plus a single-source `VERSION` file.
+- **Dual-shell, zero dependencies:** Windows PowerShell 5.1 and PowerShell 7+ with no third-party requirements. Windows-only by design.
+
+---
+
+## Quick Start
+
+### Launch Interactive TUI
+
+Double-click `Start-WindowsUtilityManager.cmd`, or run from PowerShell 5.1 / 7+:
+
+```powershell
+.\Start-WindowsUtilityManager.ps1
+```
+
+> Without Administrator privileges the TUI opens safely in **Read-Only** mode. Press `E` on the Dashboard to relaunch elevated via UAC. Press `F` on any tool to pin/unpin it as a Favorite.
+
+### Headless CLI Examples
+
+```powershell
+# List the full catalog (grouped by category)
+.\Start-WindowsUtilityManager.ps1 -List
+
+# Filter by category or free text, as JSON for tooling
+.\Start-WindowsUtilityManager.ps1 -List -Json -Category repair
+.\Start-WindowsUtilityManager.ps1 -List -Json -Search sysinternals
+
+# Preview a tool without executing anything
+.\Start-WindowsUtilityManager.ps1 -Run sysinternals-install -WhatIf
+
+# Run a gated tool non-interactively, onto another drive
+.\Start-WindowsUtilityManager.ps1 -Run sysinternals-install -Force -InstallDrive D
+```
+
+---
+
+## Project Structure
+
+```text
+windows-utility-manager/
+├── Start-WindowsUtilityManager.ps1   # Interactive TUI & headless CLI entrypoint
+├── Start-WindowsUtilityManager.cmd   # Double-click launcher (prefers pwsh, falls back to powershell)
+├── VERSION                           # Single version source (read by TUI title bar and CLI)
+├── config/                           # Modular INI config (app.ini, categories/, tools/)
+├── src/
+│   ├── Core/                         # Config (modular INI), Elevation, Catalog loader/validator, ToolRunner (safety gates)
+│   ├── Catalog/                      # Built-in tool packs, one per category (definitions only)
+│   ├── Modules/                      # Drop-in custom packs (auto-discovered Get-CustomTools)
+│   └── UI/                           # Theme, Controls, Views (two-pane TUI)
+├── docs/                             # mdBook user + developer guides
+└── tests/                            # Modular zero-dependency test suites (runner + per-area suites)
+```
+
+Add tools by adding catalog definitions — core code never hard-codes individual tools. See the [catalog authoring guide](https://windows-utility-manager.helix-origin.club/developer/catalog-authoring.html) for custom packs.
+
+---
+
+## Testing
+
+```powershell
+# Full suite (works on both Windows PowerShell 5.1 and PowerShell 7+)
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\tests\Run-Tests.ps1
+
+# Targeted suites only
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\tests\Run-Tests.ps1 -Filter Config
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\tests\Run-Tests.ps1 -Filter Catalog
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE).

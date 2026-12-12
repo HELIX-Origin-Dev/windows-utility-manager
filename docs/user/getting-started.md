@@ -13,7 +13,7 @@ Double-click `Start-WindowsUtilityManager.cmd`, or run:
 .\Start-WindowsUtilityManager.ps1
 ```
 
-The TUI opens on the Dashboard: categories on the left (ACTIONS), live status on the right (DETAILS & STATUS). Use `Up`/`Down` + `Enter` (or number keys) to open a category, `/` inside a list to filter, and `Esc`/`Q` to go back or quit. Press `E` anywhere on the Dashboard to relaunch elevated as Administrator — admin-only tools stay gated until then.
+The TUI opens on the Dashboard: categories on the left (ACTIONS), live status on the right (DETAILS & STATUS). Use `Up`/`Down` + `Enter` (or number keys) to open a category, `/` to search (inside a list to filter, on the Dashboard to search **all** tools), `F` on a tool to pin it as a Favorite, and `Esc`/`Q` to go back or quit. Press `E` anywhere on the Dashboard to relaunch elevated as Administrator — admin-only tools stay gated until then.
 
 ## Headless check
 
