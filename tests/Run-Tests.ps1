@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Automated zero-dependency test suite for Windows Utility Manager (PowerShell 5.1 & 7+).
 #>

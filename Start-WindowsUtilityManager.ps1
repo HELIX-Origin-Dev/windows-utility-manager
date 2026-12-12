@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Windows Utility Manager — Compact PowerShell 5.1 & 7+ TUI and CLI for built-in native Windows admin tools and utilities.
 
