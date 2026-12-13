@@ -75,7 +75,7 @@ windows-utility-manager/
 │   ├── Catalog/                      # Built-in tool packs, one per category (definitions only)
 │   ├── Modules/                      # Drop-in custom packs (auto-discovered Get-CustomTools)
 │   └── UI/                           # Theme, Controls, Views (two-pane TUI)
-├── docs/                             # mdBook user + developer guides
+├── portal/                       # Obsidian-theme documentation site (source in portal/_docs/)
 └── tests/                            # Modular zero-dependency test suites (runner + per-area suites)
 ```
 
