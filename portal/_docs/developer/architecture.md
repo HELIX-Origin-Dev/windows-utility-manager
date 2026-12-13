@@ -1,6 +1,6 @@
 ---
 title: "Architecture & Modules"
-description: "windows-utility-manager/ ├── Start-WindowsUtilityManager.ps1 Entry: CLI flags + TUI loop ├── Start-WindowsUtilityManager.cmd Double-click launcher (UTF-8 console, pwsh preferred)"
+description: "Module map and responsibilities for Config, Elevation, Catalog, and ToolRunner plus the TUI Theme, Controls, and Views modules, and the catalog-driven execution pipeline."
 slug: "developer/architecture"
 category: "Developer"
 weight: 4
@@ -25,6 +25,19 @@ windows-utility-manager/
 └── tests/Run-Tests.ps1
 ```
 
+```mermaid
+flowchart TD
+    Entry["Start-WindowsUtilityManager.ps1<br/>CLI flags + TUI loop"] --> Views["Views<br/>Dashboard + category tool lists"]
+    Entry --> Config["Config<br/>modular INI settings, app dirs, logs"]
+    Entry --> Catalog["Catalog<br/>built-in packs, custom discovery, validation"]
+    Views --> Controls["Controls<br/>key reader, prompts, pickers, multi-select"]
+    Views --> Theme["Theme<br/>two-pane chrome, glyph modes, risk colors"]
+    Catalog --> Runner["ToolRunner<br/>resolve, safety gates, preview, execute, log"]
+    Config --> Runner
+    Controls --> Runner
+    Elevation["Elevation<br/>admin detection, scoped UAC relaunch"] --> Runner
+```
+
 ## Module Responsibilities
 
 | Module | Path | Responsibilities |
@@ -36,6 +49,22 @@ windows-utility-manager/
 | **Theme** | `src/UI/Theme.psm1` | Two-pane TUI chrome (cyan title bar, rounded panels, segmented hint footer), adaptive Unicode/OEM/ASCII glyphs, safe console dimension reading, left/right string truncation, and risk colors. |
 | **Controls** | `src/UI/Controls.psm1` | Keyboard reader, confirmation/input prompts, native WinForms folder/file pickers, and the two-pane multi-select list (`Invoke-TuiMultiSelectList`). |
 | **Views** | `src/UI/Views.psm1` | Dashboard loop (`Start-UtilityManagerTuiLoop`, categories + status pane) and category tool views. |
+
+## Execution pipeline
+
+Every tool — TUI or headless — flows through the same `ToolRunner` pipeline, so safety behavior cannot drift between entry points:
+
+```mermaid
+flowchart LR
+    Select["Select tool<br/>(TUI list or -Run id)"] --> Resolve["Resolve target<br/>explicit folder, drive,<br/>INI Location=, catalog default"]
+    Resolve --> Checks{"Admin / detection<br/>checks pass?"}
+    Checks -->|no| Blocked["Refuse with reason<br/>(gated until elevated/detected)"]
+    Checks -->|yes| Preview["Dry-run preview<br/>WhatIfText / target"]
+    Preview --> Confirm{"Confirmation<br/>(risk tier, -Force)"}
+    Confirm -->|declined| Stop["Stop, nothing executed"]
+    Confirm -->|confirmed| Exec["Execute<br/>GuiTool, Script, or Command"]
+    Exec --> Log["Write daily log<br/>+ prune old logs"]
+```
 
 ## Catalog schema
 

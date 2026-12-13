@@ -27,4 +27,22 @@ The runner (`tests/Run-Tests.ps1`) discovers per-area suites (`*.Tests.ps1`) and
 5. **Theme helpers + headless smoke** (`05-ThemeHeadless`) — glyph sets (borders, progress bar), truncation, risk colors, subprocess `-List -Json` incl. `-Category`/`-Search` filters.
 6. **ToolRunner safety gates** (`06-ToolRunner`) — dry-run never executes, confirmation/admin/detection gating, headless `-Run -WhatIf` smoke, install-drive/location resolution.
 
-CI (`.github/workflows/ci.yml`) runs the suite on both `powershell` (5.1) and `pwsh` (7) on `windows-latest`, plus a `-List -Json` smoke test. The release workflow re-runs the suite before packaging a staged zip (`Start-WindowsUtilityManager.ps1/.cmd` + `src/**/*.psm1` + `config/` + `README.txt` + `LICENSE` + `VERSION`, zero `.md` files) with SHA256SUMS.
+```mermaid
+flowchart LR
+    Push["Push / PR to main"] --> AST["01 AST parse +<br/>PS 5.1 compatibility"]
+    AST --> Imports["02 Module imports"]
+    Imports --> Catalog["03 Catalog schema<br/>+ loader"]
+    Catalog --> Config["04 Config roundtrip<br/>(sandboxed LOCALAPPDATA)"]
+    Config --> Theme["05 Theme helpers +<br/>headless smoke"]
+    Theme --> Runner["06 ToolRunner<br/>safety gates"]
+    Runner --> CIPass{"CI pass on<br/>powershell + pwsh?"}
+    CIPass -->|yes| Release["Release workflow<br/>re-run suite, stage zip,<br/>SHA256SUMS"]
+    CIPass -->|no| Fix["Fix and push again"]
+    Fix --> Push
+```
+
+CI (`.github/workflows/ci.yml`) runs the suite on both `powershell` (5.1) and `pwsh` (7) on `windows-latest`, plus a `-List -Json` smoke test.
+
+## Release packaging
+
+The release workflow re-runs the full suite before packaging a staged zip containing exactly `Start-WindowsUtilityManager.ps1`/`.cmd`, `src/**/*.psm1`, `config/`, `README.txt`, `LICENSE`, and `VERSION` — zero `.md` files — with `SHA256SUMS`. If a change adds a new runtime file outside those paths, update the staging list in the release workflow in the same commit, or the packaged build will silently miss it.

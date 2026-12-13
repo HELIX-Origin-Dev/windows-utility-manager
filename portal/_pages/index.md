@@ -10,8 +10,8 @@ hero:
   title: "Windows Utility Manager"
   lead: "Windows Utility Manager is a compact, keyboard-driven PowerShell 5.1 & 7+ TUI and CLI built by HELIX Origin — a single place for managing the built-in native Windows administrative tools and utilities."
   actions:
-    - label: "Overview"
-      url: //
+    - label: "Getting Started"
+      url: /user/getting-started/
       style: primary
     - label: GitHub Repository
       url: https://github.com/HELIX-Origin-Dev/windows-utility-manager
@@ -20,6 +20,22 @@ hero:
 **Windows Utility Manager** is a compact, keyboard-driven **PowerShell 5.1 & 7+ TUI and CLI** built by **HELIX Origin** — a single place for managing the built-in native Windows administrative tools and utilities.
 
 Instead of hunting through MMC snap-ins, Settings pages, and `netsh` syntax, open one window: browse tools by category in a two-pane terminal UI, preview exactly what will run, confirm anything destructive, and go. Every tool is catalog data, and every catalog tool also runs headless by id.
+
+```mermaid
+flowchart LR
+    subgraph User["User"]
+        TUI["Two-pane TUI<br/>(Dashboard, categories, favorites)"]
+        CLI["Headless CLI<br/>(-List, -Run, -Version)"]
+    end
+    TUI --> Catalog["Catalog<br/>213 tools, 12 categories + custom packs"]
+    CLI --> Catalog
+    Catalog --> Gates["ToolRunner gates<br/>resolve, admin/detection checks, preview, confirm"]
+    Gates --> Run["Execute tool<br/>(GUI, script, or command)"]
+    Run --> Log["Daily log<br/>+ config writes (Location, favorites)"]
+```
+
+> [!TIP]
+> Safe by default: `Destructive` tools always confirm, dry-run previews show exactly what will run, and with the shipped `DryRunByDefault=true` headless `-Run` previews only unless you pass `-Force` or `-WhatIf` — see [Headless CLI & Automation](/user/cli-reference/).
 
 ## Core Capabilities
 

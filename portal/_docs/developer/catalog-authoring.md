@@ -12,6 +12,9 @@ Windows Utility Manager is catalog-driven: tools are **data**, not code paths. T
 
 Every definition is validated by `Test-UtilityToolDefinition` (`src/Core/Catalog.psm1`) at load time; invalid definitions are reported as catalog errors (and fail CI).
 
+> [!WARNING]
+> `Id` values must be unique across built-in **and** custom packs — duplicates are loader errors, not warnings. Pick the kebab-case id first (it is the permanent CLI handle), then write the definition around it.
+
 | Field | Values | Notes |
 | --- | --- | --- |
 | `Id` | kebab-case, unique | CLI handle (`-Run <id>`); duplicates are loader errors |
@@ -60,6 +63,17 @@ Notes=Availability depends on the lab image
 `Location=` is also **written by the TUI**: when you explicitly choose a drive letter or custom folder in the install-location prompt, the resolved path is saved here (via `Save-UtilityToolConfig`, merged so other keys survive) and reused on later runs. Headless `-InstallLocation`/`-InstallDrive` still take precedence for one-off runs.
 
 Category toggles live in `config/categories/<id>.ini` (`[category] Enabled=false` hides the whole category).
+
+```mermaid
+flowchart LR
+    Start["Copy _example.disabled.psm1<br/>or edit a built-in pack"] --> Write["Write definitions<br/>(Id, Category, ActionType, Target, Risk)"]
+    Write --> Validate{"Test-UtilityToolDefinition<br/>at load time"}
+    Validate -->|invalid| Fix["Fix schema errors<br/>(duplicate Id, bad category/risk)"]
+    Fix --> Validate
+    Validate -->|valid| Suite["Run Catalog test suite<br/>(-Filter Catalog)"]
+    Suite --> Restart["Restart TUI / -List"]
+    Restart --> Visible["Tools appear<br/>(Custom Tools or their category)"]
+```
 
 ## Verifying Your Pack
 

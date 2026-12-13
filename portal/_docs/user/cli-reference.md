@@ -24,6 +24,41 @@ Every interactive action has a headless equivalent with the same safety gates:
 | `-Run <install-id> -InstallLocation <path>` | Install into a full custom folder (sets drive + base folder). Takes precedence over `-InstallDrive`. |
 | `-Help` | Show command help (standard PowerShell comment-based help). |
 
+> [!WARNING]
+> Headless `-Run` refuses `Caution`/`Destructive` tools without `-Force` and prints the preview instead — there is no interactive prompt to answer. With the shipped `DryRunByDefault=true`, even `Safe` tools only preview on `-Run` unless `-Force` or `-WhatIf` is given. Check the `Preview` field in `-Json` output before automating around the gates.
+
+## Examples
+
+```powershell
+# Browse the catalog (optionally filtered), human- or machine-readable
+.\Start-WindowsUtilityManager.ps1 -List
+.\Start-WindowsUtilityManager.ps1 -List -Category repair -Json
+
+# Preview a tool without executing it (any risk tier)
+.\Start-WindowsUtilityManager.ps1 -Run <tool-id> -WhatIf
+
+# Execute a Caution tool unattended, capturing the structured result
+.\Start-WindowsUtilityManager.ps1 -Run <tool-id> -Force -Json
+
+# Install a tool onto another drive / into a custom folder
+.\Start-WindowsUtilityManager.ps1 -Run <install-id> -InstallDrive D
+.\Start-WindowsUtilityManager.ps1 -Run <install-id> -InstallLocation D:\Tools\Sysinternals
+```
+
+## Execution flow
+
+```mermaid
+flowchart LR
+    Args["Parse flags<br/>(-Run, -WhatIf, -Force, -Json)"] --> Resolve["Resolve tool<br/>by catalog id"]
+    Resolve --> Gates{"Admin + detection<br/>gates pass?"}
+    Gates -->|no| Refuse["Refuse with reason<br/>+ preview"]
+    Gates -->|yes| Preview["Dry-run preview<br/>WhatIfText / target"]
+    Preview --> Confirm{"Confirm?<br/>risk tier, -Force,<br/>DryRunByDefault"}
+    Confirm -->|preview only| Stop["Stop after preview"]
+    Confirm -->|confirmed| Exec["Execute<br/>GuiTool, Script, or Command"]
+    Exec --> Result["Result<br/>exit code, log,<br/>-Json structured output"]
+```
+
 ## Configuration
 
 Settings live in the modular config folder at the project root (the HELIX TUI standard):

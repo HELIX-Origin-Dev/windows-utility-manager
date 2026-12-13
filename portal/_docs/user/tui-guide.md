@@ -18,6 +18,18 @@ The TUI uses the two-pane layout shared by HELIX Origin console tools (future HE
 
 Borders use rounded line glyphs in UTF-8 and solid block elements in OEM codepages so they render as solid lines in every console font; the Start scripts/launchers force UTF-8 output.
 
+```mermaid
+flowchart LR
+    Dash["Dashboard<br/>categories (ACTIONS),<br/>status pane (right)"] -->|"Enter / number key"| Cat["Category tool list<br/>multi-select, live search"]
+    Dash -->|"/"| SearchAll["Search all tools<br/>across categories"]
+    SearchAll --> Cat
+    Cat -->|"Enter"| Run["Preview + confirm<br/>then execute"]
+    Cat -->|"Esc / Q"| Dash
+    Run -->|done| Cat
+    Dash -->|"E"| Elev["Relaunch elevated<br/>(admin tools ungate)"]
+    Elev --> Dash
+```
+
 ## Global Multi-Select Controls
 
 Every list view shares the same compact keyboard layout:
@@ -36,6 +48,9 @@ Every list view shares the same compact keyboard layout:
 | `Esc` / `Q` | Return to Dashboard (or quit from Dashboard) |
 
 Tools that require Administrator show `[!]` and cannot be selected until you elevate with `[E]` on the Dashboard.
+
+> [!TIP]
+> Pressing `E` anywhere on the Dashboard relaunches elevated in one step — elevation is scoped to this app launch (the relaunch preserves whichever PowerShell binary you started with), and admin-gated tools become selectable immediately.
 
 ## Dashboard Views
 
