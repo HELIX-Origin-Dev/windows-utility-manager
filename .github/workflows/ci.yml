@@ -18,7 +18,7 @@ jobs:
   cross-platform:
     uses: HELIX-Origin-Dev/helix-test-lab/.github/workflows/test-matrix.yml@main
     with:
-      repository: HELIX-Origin-Dev/windows-utility-manager
+      repository: ${{ github.repository }}
       ref: ${{ github.sha }}
       profile: powershell
     secrets: inherit
