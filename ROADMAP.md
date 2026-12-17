@@ -14,7 +14,7 @@ Windows Utility Manager is slated to become the **first TUI flagship project** i
 
 ## 2. Design principles (locked)
 
-1. **Two-pane TUI standard (shared with CFA Manager / MKLink TUI).** Cyan rounded title bar (app/version + view left, `PS x.y | READY`/`READ-ONLY` right); sky-bordered ACTIONS/list panel beside a gray DETAILS & STATUS panel; blue full-width cursor band; rounded segmented hint footer. Colors map to the HELIX gradient (sky `#38BDF8`, indigo `#818CF8`, crimson `#F43F5E`).
+1. **Three-pane TUI standard (shared with CFA Manager / MKLink TUI).** Framed title bar (app/version + view left, `PS x.y | READY`/`READ-ONLY` right); sky-bordered ACTIONS/list panel beside a gray DETAILS & STATUS panel, with a wide CONSOLE pane below tailing output/results; framed segmented hint bar. Frames draw once per view+size and update in place (no flicker); the window is never auto-maximized and fits terminal/cmd as-is. Colors map to the HELIX gradient (sky `#38BDF8`, indigo `#818CF8`, crimson `#F43F5E`).
 2. **Solid rendering in every console.** Rounded line glyphs in UTF-8 (forced by the Start scripts/launchers), solid block elements in OEM codepages, ASCII fallback last. Dual-shell PowerShell 5.1 & 7+ retained — 5.1 was never the render blocker.
 3. **Catalog-driven, never hard-coded.** Tools are data definitions in per-category packs (`src/Catalog/*.psm1`); custom packs in `src/Modules/*.psm1` are auto-discovered at startup. Adding a tool = adding a definition.
 4. **Safe by default.** Three risk tiers; destructive tools require explicit confirmation and offer dry-run preview; admin tools are gated (read-only until one-key elevation with `E`); optional daily logs with pruning.
@@ -83,8 +83,9 @@ windows-utility-manager/
 │   │   ├── Security.psm1  AdminTools.psm1  Power.psm1  Winget.psm1  Sysinternals.psm1  OptionalFeatures.psm1
 │   ├── Modules/               # Drop-in custom packs (auto-discovered; *.disabled.* ignored)
 │   └── UI/
-│       ├── Theme.psm1         # Two-pane chrome: title bar, rounded panels, segmented footer, glyph modes
-│       ├── Controls.psm1      # Key reader, prompts, folder/file pickers, two-pane multi-select list
+│       ├── Theme.psm1         # Canonical glyph standard, truncation, risk colors
+│       ├── Frame.psm1         # Three-pane frame: title/console/bottom bars, diff updates
+│       ├── Controls.psm1      # Key reader, prompts, folder/file pickers, three-pane multi-select list
 │       └── Views.psm1         # Dashboard (categories + status) and category tool views
 ├── tests/Run-Tests.ps1        # Zero-dependency suite (AST, PS5.1 ops, imports, catalog validation, config)
 ├── docs/                      # mdBook (user + developer guides)

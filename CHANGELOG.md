@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
+### Changed
+
+- **Three-pane TUI rewrite:** dashboard (dynamic categories + Favorites), category tool lists, settings, global search, the install-location chooser, and argument/confirmation prompts now render on the org three-pane design — framed title bar (app/version + view, PS/READY|READ-ONLY right), aligned actions/list pane beside a wrapped, colorized DETAILS & STATUS pane, a CONSOLE pane logging searches, runs, and results, and a framed segmented hint bar. Frames draw once per view+size with content-only updates on navigation (no flicker, no full redraws); pane text is inset from borders; the terminal is never auto-maximized and fits terminal or cmd windows as-is. New `src/UI/Frame.psm1` carries the shared frame primitives adapted to this project's Theme glyphs; dialogs render in-pane (buffered editor replaces loose `Read-Host` prompts). Catalog packs, ToolRunner safety gates, gating logic, key handling, and all return shapes are unchanged.
+
+### Fixed
+
+- Shared frame denoiser: plugin-timings block exit now terminates at its footer line, so real output following the block is no longer swallowed.
+
 ## [0.1.1] - 2026-12-12
 
 ### Added

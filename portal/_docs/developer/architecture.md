@@ -19,8 +19,9 @@ windows-utility-manager/
 │   ├── Catalog/               # Built-in packs, one per category (definitions only)
 │   ├── Modules/               # Drop-in custom packs (auto-discovered Get-CustomTools)
 │   └── UI/
-│       ├── Theme.psm1         # Two-pane chrome, glyph modes, truncation, risk colors
-│       ├── Controls.psm1      # Key reader, prompts, pickers, two-pane multi-select list
+│       ├── Theme.psm1         # Canonical glyph standard, truncation, risk colors
+│       ├── Frame.psm1         # Three-pane frame (boxes/bars/console, diff updates)
+│       ├── Controls.psm1      # Key reader, prompts, pickers, three-pane multi-select list
 │       └── Views.psm1         # Dashboard + category tool views
 └── tests/Run-Tests.ps1
 ```
@@ -31,7 +32,8 @@ flowchart TD
     Entry --> Config["Config<br/>modular INI settings, app dirs, logs"]
     Entry --> Catalog["Catalog<br/>built-in packs, custom discovery, validation"]
     Views --> Controls["Controls<br/>key reader, prompts, pickers, multi-select"]
-    Views --> Theme["Theme<br/>two-pane chrome, glyph modes, risk colors"]
+    Views --> Theme["Theme<br/>glyph modes, risk colors"]
+    Views --> Frame["Frame<br/>three-pane rendering, console tail"]
     Catalog --> Runner["ToolRunner<br/>resolve, safety gates, preview, execute, log"]
     Config --> Runner
     Controls --> Runner
@@ -46,8 +48,9 @@ flowchart TD
 | **Elevation** | `src/Core/Elevation.psm1` | Administrator detection, environment status (PS version/edition, OS), UAC relaunch preserving the active PowerShell binary. |
 | **Catalog** | `src/Core/Catalog.psm1` | Category registry, `Test-UtilityToolDefinition` schema validation, built-in pack + custom module discovery (`Get-UtilityCatalog`), duplicate-id protection, per-tool INI override application. |
 | **ToolRunner** | `src/Core/ToolRunner.psm1` | Target resolution, runnable checks (admin/detection), dry-run previews, confirmation gates, install-location resolution (explicit folder > drive > per-tool INI `Location=` > catalog default), execution, and daily-log pruning. |
-| **Theme** | `src/UI/Theme.psm1` | Two-pane TUI chrome (cyan title bar, rounded panels, segmented hint footer), adaptive Unicode/OEM/ASCII glyphs, safe console dimension reading, left/right string truncation, and risk colors. |
-| **Controls** | `src/UI/Controls.psm1` | Keyboard reader, confirmation/input prompts, native WinForms folder/file pickers, and the two-pane multi-select list (`Invoke-TuiMultiSelectList`). |
+| **Theme** | `src/UI/Theme.psm1` | Canonical glyph standard (adaptive Unicode/OEM/ASCII sets), safe console dimension reading, left/right string truncation, and risk colors. |
+| **Frame** | `src/UI/Frame.psm1` | Three-pane rendering (framed title/console/bottom bars, aligned panes, content-diff updates, wrap/colorize/denoise helpers); glyphs via Theme + `ConvertTo-FrameGlyphs`. |
+| **Controls** | `src/UI/Controls.psm1` | Keyboard reader, confirmation/input prompts, native WinForms folder/file pickers, and the three-pane multi-select list (`Invoke-TuiMultiSelectList`). |
 | **Views** | `src/UI/Views.psm1` | Dashboard loop (`Start-UtilityManagerTuiLoop`, categories + status pane) and category tool views. |
 
 ## Execution pipeline

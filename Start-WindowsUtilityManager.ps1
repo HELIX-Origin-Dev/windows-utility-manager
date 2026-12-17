@@ -92,6 +92,7 @@ $modulePaths = @(
     (Join-Path $scriptRoot 'src\Core\Catalog.psm1'),
     (Join-Path $scriptRoot 'src\Core\ToolRunner.psm1'),
     (Join-Path $scriptRoot 'src\UI\Theme.psm1'),
+    (Join-Path $scriptRoot 'src\UI\Frame.psm1'),
     (Join-Path $scriptRoot 'src\UI\Controls.psm1'),
     (Join-Path $scriptRoot 'src\UI\Views.psm1')
 )

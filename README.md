@@ -13,7 +13,7 @@
 
 A compact, keyboard-driven **PowerShell 5.1 & 7+ TUI and CLI** by **HELIX Origin** — a single place for the built-in native Windows administrative tools and utilities, without memorizing MMC snap-in names, `netsh` incantations, or buried Settings pages.
 
-Open one window: browse **213 catalog tools** by category in a two-pane terminal UI, preview exactly what will run, confirm anything destructive, and go. Every tool is catalog data and every tool also runs headless by id with the same safety gates.
+Open one window: browse **213 catalog tools** by category in a three-pane terminal UI, preview exactly what will run, confirm anything destructive, and go. Every tool is catalog data and every tool also runs headless by id with the same safety gates.
 
 - **Documentation:** [windows-utility-manager.helix-origin.club](https://windows-utility-manager.helix-origin.club/)
 - **HELIX Origin Portal:** [www.helix-origin.club](https://www.helix-origin.club/)
@@ -24,7 +24,7 @@ Open one window: browse **213 catalog tools** by category in a two-pane terminal
 
 - **One catalog for every native tool:** 12 built-in categories (repair, shell, network, storage, diagnostics, security, admin tools, power, WinGet, Sysinternals, PowerToys, Optional Features) plus auto-discovered custom packs — Sysinternals mapped per-tool (78 entries), PowerToys per-module (41), companion tools as detected launch + opt-in install pairs (17).
 - **Safe by default:** `Safe` / `Caution` / `Destructive` risk tiers, dry-run previews, confirmation gates, scoped one-key UAC elevation (`E`). Nothing runs silently — optional installs (Sysinternals, PowerToys, PowerShell 7, and other companions) are explicit opt-in winget tools only, never automatic.
-- **Compact two-pane TUI:** solid rounded panels, full-width cursor band, live `/` search (including global search from the Dashboard), `F` favorites pinning, per-tool argument prompts for console tools, an install-location choice (drive letter or full folder, persisted per tool), and a segmented hint footer — the shared HELIX console layout.
+- **Compact three-pane TUI:** aligned rounded panels, console output tail, cursor-glyph marking, live `/` search (including global search from the Dashboard), `F` favorites pinning, per-tool argument prompts for console tools, an install-location choice (drive letter or full folder, persisted per tool), and a framed segmented hint bar — the shared HELIX console layout. Frames update in place (no flicker) and the window is never auto-maximized.
 - **Headless CLI parity:** every tool runs by id (`-Run`, `-WhatIf`, `-Force`, `-Json`); `-List` filters by `-Category` and `-Search` for scripting.
 - **Modular config:** hand-editable INI files at the project root (`config/app.ini`, `config/categories/<id>.ini`, `config/tools/<tool-id>.ini`) plus a single-source `VERSION` file.
 - **Dual-shell, zero dependencies:** Windows PowerShell 5.1 and PowerShell 7+ with no third-party requirements. Windows-only by design.
@@ -74,7 +74,7 @@ windows-utility-manager/
 │   ├── Core/                         # Config (modular INI), Elevation, Catalog loader/validator, ToolRunner (safety gates)
 │   ├── Catalog/                      # Built-in tool packs, one per category (definitions only)
 │   ├── Modules/                      # Drop-in custom packs (auto-discovered Get-CustomTools)
-│   └── UI/                           # Theme, Controls, Views (two-pane TUI)
+│   └── UI/                           # Theme, Frame, Controls, Views (three-pane TUI)
 ├── portal/                       # Obsidian-theme documentation site (source in portal/_docs/)
 └── tests/                            # Modular zero-dependency test suites (runner + per-area suites)
 ```
