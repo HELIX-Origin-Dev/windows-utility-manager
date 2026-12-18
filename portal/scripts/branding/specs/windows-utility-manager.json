@@ -46,7 +46,7 @@
       "sub": "Headless automation"
     }
   ],
-  "strip": "Open Source  \u2022  Two-Pane TUI  \u2022  Dry-Run Safe  \u2022  Headless CLI",
+  "strip": "Open Source  \u2022  Three-Pane TUI  \u2022  Dry-Run Safe  \u2022  Headless CLI",
   "domain": "windows-utility-manager.helix-origin.club",
   "footer": "HELIX Origin   |   windows-utility-manager.helix-origin.club",
   "glyphBox": {
