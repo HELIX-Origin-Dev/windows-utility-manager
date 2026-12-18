@@ -283,6 +283,65 @@ function Invoke-UtilityTool {
         return $whatIfResult
     }
 
+    # Admin-required tool from a standard token: run it in the hidden
+    # elevated worker (org PS TUI standard) instead of blocking — the
+    # parent session survives and merges the worker result. Confirmation
+    # still gates first (same rule as the live path below).
+    $inElevatedWorker = $false
+    try { $inElevatedWorker = [bool]$script:WumInElevatedWorker } catch { }
+    if ($Tool.RequiresAdmin -and -not $EnvStatus.IsAdministrator -and -not $WhatIfMode -and -not $inElevatedWorker) {
+        $needsConfirm = ($false -ne $Settings -and $null -ne $Settings.PSObject.Properties['ConfirmDestructive'] -and [bool]$Settings.ConfirmDestructive -and [string]$Tool.Risk -in @('Caution', 'Destructive'))
+        if ($needsConfirm -and -not $Force -and -not $Confirmed) {
+            return [pscustomobject]@{
+                ToolId            = [string]$Tool.Id
+                Success           = $false
+                DryRun            = $false
+                NeedsConfirmation = $true
+                ExitCode          = -1
+                ResolvedTarget    = $check.ResolvedTarget
+                Preview           = $preview
+                Output            = "Confirmation required ($($Tool.Risk) tier). Preview: $preview"
+            }
+        }
+        $workerResult = $null
+        $workerError = ''
+        try {
+            $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+            $workerArgs = @('-ElevatedWorker', '-Run', [string]$Tool.Id, '-Arguments', $Arguments, '-InstallDrive', $InstallDrive, '-InstallLocation', $InstallLocation)
+            if ($Force) { $workerArgs += '-Force' }
+            if ($Confirmed) { $workerArgs += '-Confirmed' }
+            $workerResult = Invoke-HiddenElevatedWorker -EntryScriptPath (Join-Path $repoRoot 'app.ps1') -WorkerArgs $workerArgs
+        } catch {
+            $workerError = $_.Exception.Message
+        }
+        if ($null -ne $workerResult) {
+            $merged = [pscustomobject]@{
+                ToolId            = [string]$Tool.Id
+                Success           = [bool]$workerResult.Success
+                DryRun            = $false
+                NeedsConfirmation = $false
+                ExitCode          = [int]$workerResult.ExitCode
+                ResolvedTarget    = $check.ResolvedTarget
+                Preview           = $preview
+                Output            = [string]$workerResult.Output
+            }
+            Write-UtilityToolLog -Tool $Tool -Result $merged -Settings $Settings
+            return $merged
+        }
+        $elevFailResult = [pscustomobject]@{
+            ToolId            = [string]$Tool.Id
+            Success           = $false
+            DryRun            = $false
+            NeedsConfirmation = $false
+            ExitCode          = -1
+            ResolvedTarget    = $check.ResolvedTarget
+            Preview           = $preview
+            Output            = "Elevation cancelled or failed: $workerError"
+        }
+        Write-UtilityToolLog -Tool $Tool -Result $elevFailResult -Settings $Settings
+        return $elevFailResult
+    }
+
     if (-not $check.CanRun) {
         $blockedResult = [pscustomobject]@{
             ToolId         = [string]$Tool.Id

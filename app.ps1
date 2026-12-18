@@ -67,7 +67,11 @@ param(
     [switch]$Force,
     [string]$InstallDrive = '',
     [string]$InstallLocation = '',
-    [string]$Arguments = ''
+    [string]$Arguments = '',
+    [switch]$ElevatedWorker,
+    [switch]$Confirmed,
+    [string]$WorkerResultFile = '',
+    [string]$WorkerProgressFile = ''
 )
 
 Set-StrictMode -Version Latest
@@ -102,6 +106,49 @@ foreach ($mod in $modulePaths) {
         throw "Required module missing: $mod"
     }
     Import-Module -Name $mod -Force -DisableNameChecking
+}
+
+if ($ElevatedWorker) {
+    # Hidden elevated worker (separate process): hide own console, run
+    # the one tool elevated, pipe progress (JSONL) + result (JSON) back
+    # to the parent. The parent window/session survives untouched.
+    try {
+        if (-not ('HelixWin32.ConsoleWindow' -as [type])) {
+            Add-Type -Namespace HelixWin32 -Name ConsoleWindow -MemberDefinition '
+        [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+        [DllImport("kernel32.dll")] public static extern IntPtr GetConsoleWindow();
+      '
+        }
+        $workerHwnd = [HelixWin32.ConsoleWindow]::GetConsoleWindow()
+        if ($workerHwnd -ne [IntPtr]::Zero) { $null = [HelixWin32.ConsoleWindow]::ShowWindow($workerHwnd, 0) }
+    } catch { }
+    $script:WumInElevatedWorker = $true
+    if ($WorkerProgressFile) {
+        [pscustomobject]@{ pct = 0; status = "Running $Run elevated..."; detail = '' } |
+            ConvertTo-Json -Compress | Set-Content -LiteralPath $WorkerProgressFile -Encoding UTF8
+    }
+    $workerCatalog = Get-UtilityCatalog -RepoRoot $scriptRoot
+    $workerTool = @($workerCatalog.Tools | Where-Object { [string]$_.Id -eq $Run } | Select-Object -First 1)
+    if ($workerTool.Count -eq 0) {
+        [pscustomobject]@{ Success = $false; ExitCode = 2; Output = "Worker: unknown tool id '$Run'" } |
+            ConvertTo-Json -Depth 3 | Set-Content -LiteralPath $WorkerResultFile -Encoding UTF8
+        exit 2
+    }
+    $workerEnv = Get-UtilityEnvironmentStatus
+    $workerSettings = Get-UtilitySettings
+    $workerRunResult = Invoke-UtilityTool -Tool $workerTool[0] -EnvStatus $workerEnv -Settings $workerSettings -Arguments $Arguments -InstallDrive $InstallDrive -InstallLocation $InstallLocation -Force:$Force -Confirmed:$Confirmed
+    if ($WorkerProgressFile) {
+        [pscustomobject]@{ pct = 100; status = 'Worker done'; detail = '' } |
+            ConvertTo-Json -Compress | Add-Content -LiteralPath $WorkerProgressFile -Encoding UTF8
+    }
+    [pscustomobject]@{
+        ToolId   = [string]$workerRunResult.ToolId
+        Success  = [bool]$workerRunResult.Success
+        ExitCode = [int]$workerRunResult.ExitCode
+        Output   = [string]$workerRunResult.Output
+        Preview  = [string]$workerRunResult.Preview
+    } | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath $WorkerResultFile -Encoding UTF8
+    exit $(if ([bool]$workerRunResult.Success) { 0 } else { 1 })
 }
 
 if ($Version) {
