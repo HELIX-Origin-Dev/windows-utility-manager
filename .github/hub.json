@@ -1,8 +1,9 @@
 {
   "exclude": false,
   "display_name": "Windows Utility Manager",
+  "abbreviation": "WUM",
   "category": "Windows Tools",
-  "fallback_description": "Compact PowerShell 5.1 & 7+ TUI and CLI catalog for built-in Windows admin tools — native utilities, Sysinternals per-tool, PowerToys per-module, and Optional Features with safety gates plus explicit opt-in installs.",
+  "fallback_description": "Compact PowerShell 5.1 & 7+ TUI and CLI catalog for built-in Windows admin tools \u2014 native utilities, Sysinternals per-tool, PowerToys per-module, and Optional Features with safety gates plus explicit opt-in installs.",
   "featured": true,
   "docs_title": "Windows Utility Manager Docs",
   "docs_url": "https://windows-utility-manager.helix-origin.club/",
