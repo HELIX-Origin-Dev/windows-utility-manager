@@ -310,7 +310,12 @@ function Invoke-UtilityTool {
             $workerArgs = @('-ElevatedWorker', '-Run', [string]$Tool.Id, '-Arguments', $Arguments, '-InstallDrive', $InstallDrive, '-InstallLocation', $InstallLocation)
             if ($Force) { $workerArgs += '-Force' }
             if ($Confirmed) { $workerArgs += '-Confirmed' }
-            $workerResult = Invoke-HiddenElevatedWorker -EntryScriptPath (Join-Path $repoRoot 'app.ps1') -WorkerArgs $workerArgs
+            $brokerPlan = @{
+                ToolId = [string]$Tool.Id; Arguments = [string]$Arguments
+                InstallDrive = [string]$InstallDrive; InstallLocation = [string]$InstallLocation
+                Force = [bool]$Force; Confirmed = [bool]$Confirmed
+            }
+            $workerResult = Invoke-HiddenElevatedWorker -EntryScriptPath (Join-Path $repoRoot 'app.ps1') -WorkerArgs $workerArgs -BrokerPlan $brokerPlan
         } catch {
             $workerError = $_.Exception.Message
         }

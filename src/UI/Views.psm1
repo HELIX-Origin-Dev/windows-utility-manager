@@ -364,7 +364,7 @@ function Start-UtilityManagerTuiLoop {
             $menuItems += @{ Key = [string]($menuItems.Count + 1); Id = 'settings'; Title = 'Settings & Configuration'; Desc = 'config/app.ini'; Category = $null; ToolsOverride = $null; Special = 'settings' }
             if ($cursor -ge $menuItems.Count) { $cursor = $menuItems.Count - 1 }
 
-            $privValue = if ($envStatus.IsAdministrator) { 'Administrator' } else { 'Standard (read-only)' }
+            $privValue = if ($envStatus.IsAdministrator) { 'Administrator' } elseif (Test-ElevatedBrokerActive) { 'Standard (elevated worker active)' } else { 'Standard (read-only)' }
             $customCount = @($catalog.CustomModules).Count
             $detailLines = @(
                 "Tools: $($catalog.Tools.Count)",
@@ -378,9 +378,11 @@ function Start-UtilityManagerTuiLoop {
             )
             if ($catalog.Errors.Count -gt 0) {
                 $detailLines += "Catalog errors: $($catalog.Errors.Count) (run with -List)"
+            } elseif (Test-ElevatedBrokerActive) {
+                $detailLines += 'Admin tools run via the hidden elevated worker in this window.'
             } elseif (-not $envStatus.IsAdministrator) {
                 $detailLines += 'Running in READ-ONLY mode.'
-                $detailLines += 'Press [E] to relaunch elevated.'
+                $detailLines += 'Press [E] to start the hidden elevated worker.'
             } else {
                 $detailLines += 'Running as Administrator.'
                 $detailLines += 'All actions available.'
@@ -394,7 +396,7 @@ function Start-UtilityManagerTuiLoop {
             $leftLines += ''
             $leftLines += $menuItems[$cursor].Desc
 
-            $elevHint = if (-not $envStatus.IsAdministrator) { '[E] Elevate Admin  ' } else { '' }
+            $elevHint = if (-not $envStatus.IsAdministrator -and -not (Test-ElevatedBrokerActive)) { '[E] Elevate Admin  ' } else { '' }
             $null = Draw-ThreePane -Key 'dashboard' -Title "$appTitle - Dashboard" `
                 -RightText (Get-TuiRightText -IsAdministrator ([bool]$envStatus.IsAdministrator)) -LeftTitle 'ACTIONS' `
                 -LeftLines $leftLines -DetailLines $detailLines `
@@ -406,14 +408,17 @@ function Start-UtilityManagerTuiLoop {
                 ([ConsoleKey]::UpArrow)   { $cursor = if ($cursor -gt 0) { $cursor - 1 } else { $menuItems.Count - 1 } }
                 ([ConsoleKey]::DownArrow) { $cursor = ($cursor + 1) % $menuItems.Count }
                 ([ConsoleKey]::Enter)     { $selectedItem = $menuItems[$cursor] }
-                ([ConsoleKey]::Q)         { Clear-Host; return }
-                ([ConsoleKey]::Escape)    { Clear-Host; return }
+                ([ConsoleKey]::Q)         { Stop-ElevatedBroker; Clear-Host; return }
+                ([ConsoleKey]::Escape)    { Stop-ElevatedBroker; Clear-Host; return }
                 ([ConsoleKey]::R)         { $catalog = Get-UtilityCatalog -RepoRoot $RepoRoot; $sysStatus = Get-SysinternalsStatus -ConfiguredPath ([string]$settings.SysinternalsPath); continue }
                 ([ConsoleKey]::E)         {
-                    if (-not $envStatus.IsAdministrator) {
+                    if (-not $envStatus.IsAdministrator -and -not (Test-ElevatedBrokerActive)) {
                         try {
-                            Request-ElevatedRestart -EntryScriptPath $EntryScriptPath
-                            return
+                            if (Start-ElevatedBroker -EntryScriptPath $EntryScriptPath) {
+                                Reset-TuiFrame
+                            } else {
+                                Show-PauseMessage -Message 'Elevation cancelled or failed: broker did not signal ready (UAC declined or timed out).' -Color Yellow
+                            }
                         } catch {
                             Show-PauseMessage -Message "Elevation cancelled or failed: $($_.Exception.Message)" -Color Yellow
                         }

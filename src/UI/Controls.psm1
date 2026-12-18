@@ -16,7 +16,7 @@ function Get-TuiRightText {
         [string]$ReadyText = 'READY'
     )
     $psBadge = "PS $($PSVersionTable.PSVersion.Major).$($PSVersionTable.PSVersion.Minor)"
-    $roleText = if ($IsAdministrator) { $ReadyText } else { 'READ-ONLY' }
+    $roleText = if ($IsAdministrator) { $ReadyText } elseif ((Get-Command Test-ElevatedBrokerActive -ErrorAction SilentlyContinue) -and (Test-ElevatedBrokerActive)) { 'WORKER' } else { 'READ-ONLY' }
     return "$psBadge | $roleText"
 }
 

@@ -203,7 +203,7 @@ function Write-TuiHeader {
     # Sky cyan border/title from the HELIX gradient (#38BDF8 -> #818CF8 -> #F43F5E).
     $appTitle = if ($AppTitle) { $AppTitle } else { 'WUM' }
     $psBadge = "PS $($PSVersionTable.PSVersion.Major).$($PSVersionTable.PSVersion.Minor)"
-    $roleText = if ($IsAdministrator) { $ReadyText } else { 'READ-ONLY' }
+    $roleText = if ($IsAdministrator) { $ReadyText } elseif ((Get-Command Test-ElevatedBrokerActive -ErrorAction SilentlyContinue) -and (Test-ElevatedBrokerActive)) { 'WORKER' } else { 'READ-ONLY' }
     $roleColor = if ($IsAdministrator) { [ConsoleColor]::Gray } else { [ConsoleColor]::Yellow }
     $rightPlain = "$psBadge | $roleText"
     $inner = [Math]::Max(1, $w - 2)
