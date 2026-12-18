@@ -53,7 +53,7 @@ if ($suites.Count -eq 0) {
 . (Join-Path $testsRoot '_harness.ps1')
 
 Write-Host ''
-Write-Host "Windows Utility Manager Test Suite — PowerShell $($PSVersionTable.PSVersion) ($($PSVersionTable.PSEdition))" -ForegroundColor Cyan
+Write-Host "WUM Test Suite — PowerShell $($PSVersionTable.PSVersion) ($($PSVersionTable.PSEdition))" -ForegroundColor Cyan
 Write-Host ('-' * 74) -ForegroundColor DarkGray
 
 foreach ($suite in $suites) {
