@@ -13,7 +13,7 @@ function Show-PauseMessage {
     $msgLines = @($Message -split "`n")
     foreach ($ml in $msgLines) { Add-TuiConsoleLine -Line $ml }
     $detailLines = @($msgLines) + @('', 'Press any key to continue...')
-    $null = Draw-ThreePane -Key "pause|$Message" -Title 'Windows Utility Manager' -LeftTitle 'MESSAGE' `
+    $null = Draw-ThreePane -Key "pause|$Message" -Title 'WUM' -LeftTitle 'MESSAGE' `
         -LeftLines @('Press any key to continue...') -DetailLines $detailLines `
         -BottomLeft 'Press any key to continue' -BottomRight 'Message'
     $null = Read-TuiKey
@@ -335,7 +335,7 @@ function Start-UtilityManagerTuiLoop {
         }
     }
     if (-not $AppVersion) { $AppVersion = '0.0.0-dev' }
-    $appTitle = "WINDOWS UTILITY MANAGER v$AppVersion"
+    $appTitle = "WUM v$AppVersion"
     $catalog = Get-UtilityCatalog -RepoRoot $RepoRoot
     $settings = Get-UtilitySettings
     $sysStatus = Get-SysinternalsStatus -ConfiguredPath ([string]$settings.SysinternalsPath)

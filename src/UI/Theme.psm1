@@ -201,7 +201,7 @@ function Write-TuiHeader {
 
     # Title bar (Portable Utility Manager style): app + view left, env right.
     # Sky cyan border/title from the HELIX gradient (#38BDF8 -> #818CF8 -> #F43F5E).
-    $appTitle = if ($AppTitle) { $AppTitle } else { 'WINDOWS UTILITY MANAGER' }
+    $appTitle = if ($AppTitle) { $AppTitle } else { 'WUM' }
     $psBadge = "PS $($PSVersionTable.PSVersion.Major).$($PSVersionTable.PSVersion.Minor)"
     $roleText = if ($IsAdministrator) { $ReadyText } else { 'READ-ONLY' }
     $roleColor = if ($IsAdministrator) { [ConsoleColor]::Gray } else { [ConsoleColor]::Yellow }
