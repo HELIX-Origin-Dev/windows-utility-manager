@@ -1,5 +1,5 @@
 ---
-title: "Headless CLI & Automation"
+title: "CLI Reference"
 description: "Every interactive action has a headless equivalent with the same safety gates:"
 slug: "user/cli-reference"
 category: "User"
@@ -7,6 +7,8 @@ weight: 3
 ---
 
 Every interactive action has a headless equivalent with the same safety gates:
+
+## Parameters
 
 | Flag | Effect |
 | --- | --- |
@@ -68,3 +70,10 @@ Settings live in the modular config folder at the project root (the HELIX TUI st
 - `config/tools/<tool-id>.ini` — per-tool overrides (`Enabled`, `Target`, `Arguments`, `Risk`, `RequiresAdmin`, `Notes`, `Location` — the persisted install folder chosen in the TUI; `-InstallLocation`/`-InstallDrive` still take precedence for one-off runs).
 
 Run logs are written to `%LOCALAPPDATA%\HELIX Origin\Windows Utility Manager\Logs` (pruned by `LogRetentionDays`).
+
+## Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| `0` | Success (for `-List`: catalog valid, no validation errors) |
+| `2` | Usage error (e.g. unknown `-Category` id — the valid list is printed) or catalog validation errors exist |

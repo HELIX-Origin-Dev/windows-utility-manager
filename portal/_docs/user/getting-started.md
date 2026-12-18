@@ -48,6 +48,6 @@ Drop a `*.psm1` pack exporting `Get-CustomTools` into `src/Modules/` (see `src/M
 
 ## Next steps
 
-- [TUI Navigation & Views](/user/tui-guide/) — keyboard map, live search, favorites, and elevation.
+- [TUI Navigation & Views](/user/tui/) — keyboard map, live search, favorites, and elevation.
 - [Headless CLI & Automation](/user/cli-reference/) — the full flag reference with `-WhatIf`/`-Force`/`-Json` semantics.
 - [Architecture & Modules](/developer/architecture/) — how Config, Catalog, and ToolRunner fit together.

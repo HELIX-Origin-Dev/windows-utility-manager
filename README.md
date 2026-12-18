@@ -20,6 +20,7 @@ Open one window: browse **213 catalog tools** by category in a three-pane termin
 
 ---
 
+![Windows Utility Manager TUI — three-pane dashboard](portal/assets/img/tui-preview.png)
 ## Key Features
 
 - **One catalog for every native tool:** 12 built-in categories (repair, shell, network, storage, diagnostics, security, admin tools, power, WinGet, Sysinternals, PowerToys, Optional Features) plus auto-discovered custom packs — Sysinternals mapped per-tool (78 entries), PowerToys per-module (41), companion tools as detected launch + opt-in install pairs (17).

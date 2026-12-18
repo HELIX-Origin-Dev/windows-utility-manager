@@ -37,6 +37,7 @@ flowchart LR
 > [!TIP]
 > Safe by default: `Destructive` tools always confirm, dry-run previews show exactly what will run, and with the shipped `DryRunByDefault=true` headless `-Run` previews only unless you pass `-Force` or `-WhatIf` — see [Headless CLI & Automation](/user/cli-reference/).
 
+![Windows Utility Manager TUI — three-pane dashboard](/assets/img/tui-preview.png)
 ## Core Capabilities
 
 | Feature | Description |
@@ -53,6 +54,6 @@ Shipped — see the repository `CHANGELOG.md` for release history and `ROADMAP.m
 
 ## Where to Start
 
-- **New users:** Start with [Getting Started](/user/getting-started/) and the [TUI Navigation & Views](/user/tui-guide/) guide.
+- **New users:** Start with [Getting Started](/user/getting-started/) and the [TUI Navigation & Views](/user/tui/) guide.
 - **Scripting:** See the [Headless CLI & Automation](/user/cli-reference/) reference.
 - **Contributors:** See [Architecture & Modules](/developer/architecture/) and [PowerShell 5.1 & 7+ Standards](/developer/powershell-compatibility/).

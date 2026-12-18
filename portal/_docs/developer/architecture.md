@@ -1,5 +1,5 @@
 ---
-title: "Architecture & Modules"
+title: "Architecture"
 description: "Module map and responsibilities for Config, Elevation, Catalog, and ToolRunner plus the TUI Theme, Controls, and Views modules, and the catalog-driven execution pipeline."
 slug: "developer/architecture"
 category: "Developer"
