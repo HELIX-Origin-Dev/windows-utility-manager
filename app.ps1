@@ -48,11 +48,11 @@
     -Force is given.
 
 .EXAMPLE
-    .\Start-WindowsUtilityManager.ps1
+    .\app.ps1
     Launches the interactive TUI.
 
 .EXAMPLE
-    .\Start-WindowsUtilityManager.ps1 -List -Json
+    .\app.ps1 -List -Json
     Lists the catalog as JSON for scripting.
 #>
 [CmdletBinding()]

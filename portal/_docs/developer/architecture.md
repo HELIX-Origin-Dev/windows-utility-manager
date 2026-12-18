@@ -8,8 +8,8 @@ weight: 4
 
 ```
 windows-utility-manager/
-├── Start-WindowsUtilityManager.ps1   # Entry: CLI flags + TUI loop
-├── Start-WindowsUtilityManager.cmd   # Double-click launcher (UTF-8 console, pwsh preferred)
+├── app.ps1   # Entry: CLI flags + TUI loop
+├── app.cmd   # Double-click launcher (UTF-8 console, pwsh preferred)
 ├── src/
 │   ├── Core/
 │   │   ├── Config.psm1        # Modular INI config (config/app.ini, categories/, tools/), app dirs/logs
@@ -28,7 +28,7 @@ windows-utility-manager/
 
 ```mermaid
 flowchart TD
-    Entry["Start-WindowsUtilityManager.ps1<br/>CLI flags + TUI loop"] --> Views["Views<br/>Dashboard + category tool lists"]
+    Entry["app.ps1<br/>CLI flags + TUI loop"] --> Views["Views<br/>Dashboard + category tool lists"]
     Entry --> Config["Config<br/>modular INI settings, app dirs, logs"]
     Entry --> Catalog["Catalog<br/>built-in packs, custom discovery, validation"]
     Views --> Controls["Controls<br/>key reader, prompts, pickers, multi-select"]

@@ -45,4 +45,4 @@ CI (`.github/workflows/ci.yml`) runs the suite on both `powershell` (5.1) and `p
 
 ## Release packaging
 
-The release workflow re-runs the full suite before packaging a staged zip containing exactly `Start-WindowsUtilityManager.ps1`/`.cmd`, `src/**/*.psm1`, `config/`, `README.txt`, `LICENSE`, and `VERSION` — zero `.md` files — with `SHA256SUMS`. If a change adds a new runtime file outside those paths, update the staging list in the release workflow in the same commit, or the packaged build will silently miss it.
+The release workflow re-runs the full suite before packaging a staged zip containing exactly `app.ps1`/`.cmd`, `src/**/*.psm1`, `config/`, `README.txt`, `LICENSE`, and `VERSION` — zero `.md` files — with `SHA256SUMS`. If a change adds a new runtime file outside those paths, update the staging list in the release workflow in the same commit, or the packaged build will silently miss it.

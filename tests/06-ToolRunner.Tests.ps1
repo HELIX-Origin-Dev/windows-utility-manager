@@ -20,7 +20,7 @@ if ($sysNow.Installed) {
     Assert-Test -Name 'Sysinternals tool gated when suite not detected' -Condition (-not $accessCheck.CanRun)
 }
 
-$runJson = & $shellExe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repoRoot 'Start-WindowsUtilityManager.ps1') -Run sysinternals-install -WhatIf -Json
+$runJson = & $shellExe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repoRoot 'app.ps1') -Run sysinternals-install -WhatIf -Json
 $runOk = $false
 try {
     $parsedRun = ($runJson -join "`n") | ConvertFrom-Json
@@ -40,7 +40,7 @@ $psInstallTool = @($runnerCatalog.Tools | Where-Object { $_.Id -eq 'install-powe
 $psDryRun = Invoke-UtilityTool -Tool $psInstallTool -EnvStatus $fakeEnv -Settings $fakeSettings -InstallDrive 'D' -WhatIfMode
 Assert-Test -Name 'Unsupported-location installer ignores drive choice (MSIX)' -Condition ($psDryRun.Success -and $psDryRun.Preview -notmatch '--location')
 
-$driveJson = & $shellExe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repoRoot 'Start-WindowsUtilityManager.ps1') -Run sysinternals-install -WhatIf -InstallDrive D -Json
+$driveJson = & $shellExe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repoRoot 'app.ps1') -Run sysinternals-install -WhatIf -InstallDrive D -Json
 $driveOk = $false
 try {
     $parsedDrive = ($driveJson -join "`n") | ConvertFrom-Json

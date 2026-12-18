@@ -32,10 +32,10 @@ The `.cmd` launcher always prefers `pwsh` when present and falls back to the bui
 
 ```mermaid
 flowchart LR
-    Cmd["Start-WindowsUtilityManager.cmd<br/>chcp 65001 (UTF-8 console)"] --> Pwsh{"pwsh<br/>available?"}
+    Cmd["app.cmd<br/>chcp 65001 (UTF-8 console)"] --> Pwsh{"pwsh<br/>available?"}
     Pwsh -->|yes| Core["PowerShell 7+<br/>(pwsh)"]
     Pwsh -->|no| Desk["Windows PowerShell 5.1<br/>(powershell.exe)"]
-    Core --> Entry["Start-WindowsUtilityManager.ps1"]
+    Core --> Entry["app.ps1"]
     Desk --> Entry
     Entry --> Elev{"Elevation needed?<br/>(press E in TUI)"}
     Elev -->|UAC relaunch| Same["Same binary<br/>pwsh under pwsh, 5.1 under 5.1"]

@@ -31,9 +31,9 @@ WHAT IT DOES
 
 LAUNCH
 ------
-Double-click Start-WindowsUtilityManager.cmd, or run:
-  powershell -ExecutionPolicy Bypass -File .\Start-WindowsUtilityManager.ps1
-  pwsh -ExecutionPolicy Bypass -File .\Start-WindowsUtilityManager.ps1
+Double-click app.cmd, or run:
+  powershell -ExecutionPolicy Bypass -File .\app.ps1
+  pwsh -ExecutionPolicy Bypass -File .\app.ps1
 
 REQUIREMENTS
 ------------

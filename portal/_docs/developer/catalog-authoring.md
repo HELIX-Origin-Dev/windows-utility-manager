@@ -82,6 +82,6 @@ flowchart LR
 pwsh -NoProfile -ExecutionPolicy Bypass -File .\tests\Run-Tests.ps1 -Filter Catalog
 
 # See your tools in the catalog
-.\Start-WindowsUtilityManager.ps1 -List -Category custom
-.\Start-WindowsUtilityManager.ps1 -Run <your-tool-id> -WhatIf
+.\app.ps1 -List -Category custom
+.\app.ps1 -Run <your-tool-id> -WhatIf
 ```

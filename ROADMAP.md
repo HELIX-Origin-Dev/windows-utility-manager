@@ -65,8 +65,8 @@ Custom packs: drop a `*.psm1` exporting `Get-CustomTools` into `src/Modules/` (s
 
 ```
 windows-utility-manager/
-├── Start-WindowsUtilityManager.ps1   # Entry: CLI flags + TUI loop; forces UTF-8 output
-├── Start-WindowsUtilityManager.cmd   # Double-click launcher (chcp 65001, pwsh -> powershell fallback)
+├── app.ps1   # Entry: CLI flags + TUI loop; forces UTF-8 output
+├── app.cmd   # Double-click launcher (chcp 65001, pwsh -> powershell fallback)
 ├── ROADMAP.md / README.md / README.txt / LICENSE
 ├── config/                      # Modular INI config (HELIX TUI standard)
 │   ├── app.ini                  # Global settings ([app])

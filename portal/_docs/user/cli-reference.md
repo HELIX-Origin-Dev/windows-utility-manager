@@ -31,18 +31,18 @@ Every interactive action has a headless equivalent with the same safety gates:
 
 ```powershell
 # Browse the catalog (optionally filtered), human- or machine-readable
-.\Start-WindowsUtilityManager.ps1 -List
-.\Start-WindowsUtilityManager.ps1 -List -Category repair -Json
+.\app.ps1 -List
+.\app.ps1 -List -Category repair -Json
 
 # Preview a tool without executing it (any risk tier)
-.\Start-WindowsUtilityManager.ps1 -Run <tool-id> -WhatIf
+.\app.ps1 -Run <tool-id> -WhatIf
 
 # Execute a Caution tool unattended, capturing the structured result
-.\Start-WindowsUtilityManager.ps1 -Run <tool-id> -Force -Json
+.\app.ps1 -Run <tool-id> -Force -Json
 
 # Install a tool onto another drive / into a custom folder
-.\Start-WindowsUtilityManager.ps1 -Run <install-id> -InstallDrive D
-.\Start-WindowsUtilityManager.ps1 -Run <install-id> -InstallLocation D:\Tools\Sysinternals
+.\app.ps1 -Run <install-id> -InstallDrive D
+.\app.ps1 -Run <install-id> -InstallLocation D:\Tools\Sysinternals
 ```
 
 ## Execution flow

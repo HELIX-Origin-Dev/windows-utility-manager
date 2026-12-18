@@ -16,10 +16,10 @@ weight: 1
 
 ## Launch
 
-Double-click `Start-WindowsUtilityManager.cmd`, or run:
+Double-click `app.cmd`, or run:
 
 ```powershell
-.\Start-WindowsUtilityManager.ps1
+.\app.ps1
 ```
 
 The TUI opens on the Dashboard: categories on the left (ACTIONS), live status on the right (DETAILS & STATUS). Use `Up`/`Down` + `Enter` (or number keys) to open a category, `/` to search (inside a list to filter, on the Dashboard to search **all** tools), `F` on a tool to pin it as a Favorite, and `Esc`/`Q` to go back or quit. Press `E` anywhere on the Dashboard to relaunch elevated as Administrator — admin-only tools stay gated until then.
@@ -37,9 +37,9 @@ flowchart LR
 ## Headless check
 
 ```powershell
-.\Start-WindowsUtilityManager.ps1 -List
-.\Start-WindowsUtilityManager.ps1 -List -Json
-.\Start-WindowsUtilityManager.ps1 -Version
+.\app.ps1 -List
+.\app.ps1 -List -Json
+.\app.ps1 -Version
 ```
 
 ## Custom tools

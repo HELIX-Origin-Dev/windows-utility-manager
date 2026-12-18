@@ -35,10 +35,10 @@ Open one window: browse **213 catalog tools** by category in a three-pane termin
 
 ### Launch Interactive TUI
 
-Double-click `Start-WindowsUtilityManager.cmd`, or run from PowerShell 5.1 / 7+:
+Double-click `app.cmd`, or run from PowerShell 5.1 / 7+:
 
 ```powershell
-.\Start-WindowsUtilityManager.ps1
+.\app.ps1
 ```
 
 > Without Administrator privileges the TUI opens safely in **Read-Only** mode. Press `E` on the Dashboard to relaunch elevated via UAC. Press `F` on any tool to pin/unpin it as a Favorite.
@@ -47,17 +47,17 @@ Double-click `Start-WindowsUtilityManager.cmd`, or run from PowerShell 5.1 / 7+:
 
 ```powershell
 # List the full catalog (grouped by category)
-.\Start-WindowsUtilityManager.ps1 -List
+.\app.ps1 -List
 
 # Filter by category or free text, as JSON for tooling
-.\Start-WindowsUtilityManager.ps1 -List -Json -Category repair
-.\Start-WindowsUtilityManager.ps1 -List -Json -Search sysinternals
+.\app.ps1 -List -Json -Category repair
+.\app.ps1 -List -Json -Search sysinternals
 
 # Preview a tool without executing anything
-.\Start-WindowsUtilityManager.ps1 -Run sysinternals-install -WhatIf
+.\app.ps1 -Run sysinternals-install -WhatIf
 
 # Run a gated tool non-interactively, onto another drive
-.\Start-WindowsUtilityManager.ps1 -Run sysinternals-install -Force -InstallDrive D
+.\app.ps1 -Run sysinternals-install -Force -InstallDrive D
 ```
 
 ---
@@ -66,8 +66,8 @@ Double-click `Start-WindowsUtilityManager.cmd`, or run from PowerShell 5.1 / 7+:
 
 ```text
 windows-utility-manager/
-├── Start-WindowsUtilityManager.ps1   # Interactive TUI & headless CLI entrypoint
-├── Start-WindowsUtilityManager.cmd   # Double-click launcher (prefers pwsh, falls back to powershell)
+├── app.ps1   # Interactive TUI & headless CLI entrypoint
+├── app.cmd   # Double-click launcher (prefers pwsh, falls back to powershell)
 ├── VERSION                           # Single version source (read by TUI title bar and CLI)
 ├── config/                           # Modular INI config (app.ini, categories/, tools/)
 ├── src/

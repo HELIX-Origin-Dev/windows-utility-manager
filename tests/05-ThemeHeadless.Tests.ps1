@@ -18,7 +18,7 @@ if (Test-Path -LiteralPath $versionFile) {
 Assert-Test -Name 'VERSION is the single well-formed version source' -Condition ($expectedVersion -match '^\d+\.\d+\.\d+$') -Detail "Got: '$expectedVersion'"
 
 $shellExe = if ($PSVersionTable.PSEdition -eq 'Core') { (Get-Process -Id $PID).Path } else { Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe' }
-$listJson = & $shellExe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repoRoot 'Start-WindowsUtilityManager.ps1') -List -Json
+$listJson = & $shellExe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repoRoot 'app.ps1') -List -Json
 $listOk = $false
 try {
     $parsed = ($listJson -join "`n") | ConvertFrom-Json
@@ -28,7 +28,7 @@ try {
 }
 Assert-Test -Name 'Headless -List -Json smoke (subprocess)' -Condition $listOk -Detail ($listJson | Select-Object -First 3 | Out-String)
 
-$catJson = & $shellExe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repoRoot 'Start-WindowsUtilityManager.ps1') -List -Json -Category repair
+$catJson = & $shellExe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repoRoot 'app.ps1') -List -Json -Category repair
 $catOk = $false
 try {
     $catParsed = ($catJson -join "`n") | ConvertFrom-Json
@@ -37,7 +37,7 @@ try {
 } catch { $catOk = $false }
 Assert-Test -Name 'Headless -List -Json -Category filters to one category' -Condition $catOk
 
-$searchJson = & $shellExe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repoRoot 'Start-WindowsUtilityManager.ps1') -List -Json -Search sysinternals-install
+$searchJson = & $shellExe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repoRoot 'app.ps1') -List -Json -Search sysinternals-install
 $searchOk = $false
 try {
     $searchParsed = ($searchJson -join "`n") | ConvertFrom-Json
@@ -45,7 +45,7 @@ try {
 } catch { $searchOk = $false }
 Assert-Test -Name 'Headless -List -Json -Search finds tool by id text' -Condition $searchOk
 
-$badCatJson = & $shellExe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repoRoot 'Start-WindowsUtilityManager.ps1') -List -Json -Category nope-not-real
+$badCatJson = & $shellExe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repoRoot 'app.ps1') -List -Json -Category nope-not-real
 $badCatOk = $false
 try {
     $badCatParsed = ($badCatJson -join "`n") | ConvertFrom-Json
