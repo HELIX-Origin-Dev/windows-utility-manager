@@ -2,7 +2,7 @@ Set-StrictMode -Version Latest
 
 <#
     Modular config (HELIX TUI standard): a project-root `config/` folder with
-      app.ini                    global settings ([app] section)
+      app.ini  global settings ([app] section)
       categories/<id>.ini        per-category toggles ([category] Enabled)
       tools/<tool-id>.ini        per-tool overrides ([tool]: Enabled, Target,
                                  Arguments, Risk, RequiresAdmin, Confirm, Notes)
