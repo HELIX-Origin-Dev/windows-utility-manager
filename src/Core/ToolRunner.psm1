@@ -1,4 +1,4 @@
-Set-StrictMode -Version Latest
+﻿Set-StrictMode -Version Latest
 
 <#
     Tool runner (Phase 2): resolves catalog targets, applies safety gates
