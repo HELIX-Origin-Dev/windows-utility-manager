@@ -88,8 +88,8 @@ windows-utility-manager/
 │       ├── Controls.psm1      # Key reader, prompts, folder/file pickers, three-pane multi-select list
 │       └── Views.psm1         # Dashboard (categories + status) and category tool views
 ├── tests/Run-Tests.ps1        # Zero-dependency suite (AST, PS5.1 ops, imports, catalog validation, config)
-├── docs/                      # mdBook (user + developer guides)
-└── .github/workflows/         # ci.yml, pages.yml, release.yml, cleanup-runs.yml
+├── portal/                    # Portal site (user + developer guides)
+└── .github/workflows/         # ci.yml, pages.yml, release.yml, release-scan.yml (+ org automation)
 ```
 
 ## 6. Phases
@@ -97,14 +97,14 @@ windows-utility-manager/
 ### Phase 0 — Plan & Layout
 - [x] Repo layout mirroring CFA Manager/MKLink TUI (src split, tests, docs, workflows, README/LICENSE).
 - [x] This roadmap + README product definition.
-- [x] Reusable two-pane `Theme`/`Controls` modules adapted (generic header/list APIs).
+- [x] Reusable three-pane `Theme`/`Controls` modules adapted (generic header/list APIs).
 - [x] Core: Config (dirs/settings), Elevation (admin + relaunch), Catalog loader/validator skeleton.
 - [x] Category pack stubs + custom-module example (empty catalogs are valid).
 - [x] Local git init; GitHub repo + Pages created (`HELIX-Origin-Dev/windows-utility-manager`, custom domain live).
 
 ### Phase 1 — TUI shell + catalog browsing
 - [x] Dashboard: categories with live tool counts; DETAILS & STATUS pane (env, catalog totals, custom modules, notes).
-- [x] Category view: two-pane list (tools left with risk badges, item details + selection progress right), live `/` search, admin gating for `RequiresAdmin` tools when not elevated.
+- [x] Category view: three-pane list (tools left with risk badges, item details + selection progress right), live `/` search, admin gating for `RequiresAdmin` tools when not elevated.
 - [x] Headless `-List` (grouped) and `-Json`; `-Version`, `-Help`.
 - [x] Tests: AST/imports, catalog schema validation (bad defs, duplicate ids), config roundtrip, `-List` smoke.
 
@@ -133,8 +133,8 @@ windows-utility-manager/
 
 ### Phase 5 — Verification, branding & release
 - [x] Branding assets generated locally: custom toolbox icon (per-element SVG-matching gradient), PNG/ICO set, banners, social cards, avatars, `.github/branding/README.md` (`scripts/assets/generate-*.mjs`).
-- [x] mdBook site deployment (GitHub Actions Pages, `windows-utility-manager.helix-origin.club`) + hub sync (`HELIX-Origin-Dev.github.io` card assets + `config.js`).
-- [x] Release workflow: bump `VERSION` only → verify (PS 5.1 + 7 matrix) → staged zip (scripts + `config/` + `README.txt` + LICENSE + `VERSION`, SHA256SUMS) → draft GitHub release. Tag must match `VERSION` (`v<version>`). Shipped: v0.1.0 (initial), v0.1.1 (completion pass: list filters, location persistence, docs alignment, modular tests).
+- [x] Portal site deployment (GitHub Actions Pages, `windows-utility-manager.helix-origin.club`) + hub sync.
+- [x] Release workflow (publish-first): `release.yml` publishes notes + the windows slot, verifies (PS 5.1 + 7 matrix), attaches the staged zip (scripts + `config/` + `README.txt` + LICENSE + `VERSION`, SHA256SUMS); hourly `release-scan.yml` backfills a missing zip. Tag must match `VERSION` (`v<version>`). Shipped: v0.1.0 (initial), v0.1.1 (completion pass: list filters, location persistence, docs alignment, modular tests).
 
 ## 7. Non-goals
 
